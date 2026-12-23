@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stay or Return</title>
+  <meta name="description" content="One loan for a US master's degree, seen two ways: if you work in the US, and if you go home.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#figures">Go to your figures</a>
+
+  <header class="bar wrap">
+    <p class="flag" id="flag"><span class="flag__dot" aria-hidden="true"></span><span id="flagText">Example student, made up figures</span></p>
+    <div class="bar__acts">
+      <button type="button" class="btn btn--ink" id="startOwn">Use your own figures</button>
+      <button type="button" class="btn btn--line" id="backExample" hidden>See the example again</button>
+      <button type="button" class="btn btn--icon" id="theme" aria-label="Switch between light and dark colours">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <noscript><p class="wrap noscript">This page works out the loan in your browser, so it needs JavaScript switched on.</p></noscript>
+
+  <main id="top">
+    <!-- The two outcomes of one loan -->
+    <section class="hero wrap" id="hero" aria-labelledby="title">
+      <p class="eyebrow">One loan for a US master's degree, seen two ways</p>
+      <p class="lede fade" id="lede"></p>
+
+      <div class="notice" id="notice" role="status" hidden>
+        <p id="noticeText"></p>
+        <ul class="notice__list" id="noticeList"></ul>
+      </div>
+
+      <div class="diptych" id="diptych">
+        <h1 class="title" id="title">
+          <span class="title__stay">Stay</span>
+          <span class="title__or">or</span>
+          <span class="title__return">Return</span>
+        </h1>
+
+        <div class="head head--stay fade">
+          <h2 class="head__name" id="stayName">If you work in the US</h2>
+          <p class="verdict" id="stayVerdict"></p>
+          <p class="verdict__sub" id="staySub"></p>
+          <p class="head__line" id="stayLine"></p>
+        </div>
+        <div class="spine" aria-hidden="true"></div>
+        <div class="head head--return fade">
+          <h2 class="head__name" id="returnName">If you go home</h2>
+          <p class="verdict" id="returnVerdict"></p>
+          <p class="verdict__sub" id="returnSub"></p>
+          <p class="head__line" id="returnLine"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The distance: years needed against years usually allowed -->
+    <section class="bridge" id="bridge" aria-labelledby="bridgeTitle">
+      <div class="wrap">
+        <h2 class="bridge__title" id="bridgeTitle"><em>Or</em> work in the US first, then go home</h2>
+
+        <div class="distance">
+          <div class="distance__side fade">
+            <p class="distance__big" id="needBig"></p>
+            <p class="distance__text" id="needText"></p>
+          </div>
+          <div class="distance__side distance__side--allowed">
+            <p class="distance__big">1 <span>to</span> 3</p>
+            <p class="distance__text">years of US work permission after a degree. It is usually up to 12 months, and up to 24 more for some science and engineering degrees. Rules can change.
+              <a href="https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students" target="_blank" rel="noopener noreferrer">Read the rule at USCIS</a></p>
+          </div>
+        </div>
+        <p class="distance__line fade needs" id="distanceLine"></p>
+
+        <div class="chart" id="chart">
+          <div class="chart__plot fade" id="plot" role="img" aria-labelledby="chartAlt">
+            <div class="band band--one"><span>usually up to 12 months</span></div>
+            <div class="band band--three"><span>up to 24 more, some degrees</span></div>
+            <div class="chart__safe" id="safeMark" hidden></div>
+            <div class="chart__dim" id="dim" hidden><span id="dimText"></span></div>
+            <div class="chart__cursor" id="cursor"></div>
+            <div class="chart__data">
+              <svg class="chart__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path id="needLine" class="line line--need" d=""/>
+                <path id="haveLine" class="line line--have" d=""/>
+              </svg>
+              <div class="chart__cols" id="cols"></div>
+              <div class="chart__tip" id="tip">
+                <span class="tip__need" id="tipNeed"></span>
+                <span class="tip__have" id="tipHave"></span>
+              </div>
+            </div>
+            <p class="chart__empty" id="chartEmpty" hidden></p>
+          </div>
+          <p class="sr" id="chartAlt"></p>
+
+          <div class="work">
+            <input type="range" id="work" min="0" max="10" step="1" value="1" aria-labelledby="workLabel">
+            <ol class="axis" id="axis" aria-hidden="true"></ol>
+            <p class="axis__name" aria-hidden="true">years of US work after the degree</p>
+          </div>
+
+          <ul class="legend needs" aria-hidden="true">
+            <li><i class="key key--need"></i>what the lender asks each month after you go home</li>
+            <li><i class="key key--have"></i>your share of home pay each month</li>
+            <li><i class="key key--gap"></i>the gap between them</li>
+            <li><i class="key key--done"></i>loan already repaid in the US</li>
+            <li><i class="key key--safe"></i>first year with no short month</li>
+          </ul>
+        </div>
+
+        <div class="readout fade needs" id="readout">
+          <p class="readout__label" id="workLabel"></p>
+          <dl class="readout__cells" id="readoutCells"></dl>
+          <p class="readout__result" id="readoutResult"></p>
+          <p class="readout__foot" id="readoutFoot"></p>
+        </div>
+
+        <div class="whatif needs">
+          <div class="whatif__text">
+            <h3 id="fxTitle">What if a dollar costs more each year</h3>
+            <p>You set this. We never predict it.</p>
+          </div>
+          <div class="slider slider--plain">
+            <div class="slider__top">
+              <label for="fxRise">A dollar costs this much more each year</label>
+              <output id="fxOut" for="fxRise"></output>
+            </div>
+            <input type="range" id="fxRise" min="0" max="15" step="0.5" value="0">
+            <p class="slider__note" id="fxNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Each side in detail -->
+    <section class="detail wrap needs" id="detail" aria-labelledby="detailTitle">
+      <h2 class="section__title" id="detailTitle">Each side in detail</h2>
+      <div class="detail__grid fade">
+        <div class="side side--stay" role="group" aria-labelledby="sideStayName">
+          <h3 class="side__name" id="sideStayName"><span>Stay</span> repay from US pay</h3>
+          <dl class="ledger" id="stayLedger"></dl>
+          <div class="slider">
+            <div class="slider__top">
+              <label for="usShare">Share of US pay you put to the loan</label>
+              <output id="usShareOut" for="usShare"></output>
+            </div>
+            <div class="slider__track">
+              <input type="range" id="usShare" min="0" max="100" step="1" value="20">
+              <span class="slider__mark" id="livingMark" hidden></span>
+            </div>
+            <p class="slider__note" id="livingNote"></p>
+          </div>
+          <p class="src" id="staySrc"></p>
+          <div class="ask" id="askUs">
+            <button type="button" class="btn btn--line" data-ask="us">Ask GradBuddy about staying</button>
+            <div class="ask__out" role="status"></div>
+          </div>
+        </div>
+
+        <div class="side side--return" role="group" aria-labelledby="sideReturnName">
+          <h3 class="side__name" id="sideReturnName"><span>Return</span> repay from home pay</h3>
+          <dl class="ledger" id="returnLedger"></dl>
+          <div class="slider">
+            <div class="slider__top">
+              <label for="homeShare">Share of home pay you put to the loan</label>
+              <output id="homeShareOut" for="homeShare"></output>
+            </div>
+            <div class="slider__track">
+              <input type="range" id="homeShare" min="0" max="100" step="1" value="40">
+            </div>
+            <p class="slider__note">You choose this share.</p>
+          </div>
+          <p class="src" id="returnSrc"></p>
+          <div class="ask" id="askHome">
+            <button type="button" class="btn btn--line" data-ask="home">Ask GradBuddy about going home</button>
+            <div class="ask__out" role="status"></div>
+          </div>
+        </div>
+      </div>
+      <p class="detail__note">GradBuddy is a separate planner. Its sums use dollars and an earlier first payment, so its years can differ slightly from the ones here. It is asked only when you press a button.</p>
+    </section>
+
+    <!-- The student's side -->
+    <section class="figures" id="figures" aria-labelledby="figuresTitle" tabindex="-1">
+      <div class="wrap">
+        <div class="figures__head">
+          <h2 class="section__title" id="figuresTitle">Your figures</h2>
+          <p id="figuresIntro"></p>
+        </div>
+
+        <form class="form" id="form" novalidate autocomplete="off">
+          <fieldset class="group group--college">
+            <legend><span class="group__no">1</span>College and subject</legend>
+
+            <div class="field field--wide combo">
+              <label for="college">College</label>
+              <div class="field__box">
+                <input type="text" id="college" role="combobox" aria-expanded="false" aria-controls="collegeList" aria-autocomplete="list" aria-describedby="collegeHint" autocomplete="off" spellcheck="false" placeholder="Type a name, a city or a short name">
+              </div>
+              <ul class="combo__list" id="collegeList" role="listbox" aria-label="Colleges" hidden></ul>
+              <p class="field__hint" id="collegeHint">2,040 US colleges with master's degrees, from GradBuddy.</p>
+            </div>
+
+            <div class="field field--wide">
+              <label for="subject">Subject</label>
+              <div class="field__box field__box--select">
+                <select id="subject" disabled aria-describedby="subjectHint"><option value="">Pick a college first</option></select>
+              </div>
+              <p class="field__hint" id="subjectHint">Only subjects this college files pay figures for are listed.</p>
+            </div>
+
+            <div class="lookup" id="lookup" role="status" hidden>
+              <span class="lookup__spin" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="lookup__body">
+                <p class="lookup__text" id="lookupText"></p>
+                <p class="lookup__more" id="lookupMore"></p>
+                <div class="lookup__acts">
+                  <button type="button" class="btn btn--line" id="lookupRetry" hidden>Try again</button>
+                  <button type="button" class="btn btn--text" id="lookupManual" hidden>Type the cost and US pay myself</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="group__sub" id="collegeFields">
+              <p class="group__subhead">College figures. You can type over any of them.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend><span class="group__no">2</span>The lender's offer</legend>
+            <div class="field field--wide choice" role="radiogroup" aria-labelledby="loanCurLabel">
+              <p class="choice__label" id="loanCurLabel">The loan is in</p>
+              <div class="choice__opts">
+                <label><input type="radio" name="loanCurrency" value="home" checked><span id="loanCurHome">home money</span></label>
+                <label><input type="radio" name="loanCurrency" value="usd"><span>US dollars</span></label>
+              </div>
+            </div>
+            <div class="group__fields" id="lenderFields"></div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend><span class="group__no">3</span>Your side</legend>
+            <div class="group__fields" id="ownFieldsA"></div>
+            <div class="field">
+              <label for="currency">Home currency</label>
+              <div class="field__box field__box--select">
+                <select id="currency"></select>
+              </div>
+              <p class="field__hint">Changing this clears the exchange rate and home pay.</p>
+            </div>
+            <div class="group__fields" id="ownFieldsB"></div>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <!-- Where each figure comes from -->
+    <section class="sources wrap" id="sources" aria-labelledby="sourcesTitle">
+      <h2 class="section__title" id="sourcesTitle">Where each figure comes from</h2>
+      <dl class="sources__list">
+        <div><dt>Cost of the course</dt><dd id="srcCost"></dd></div>
+        <div><dt>Pay in the US</dt><dd id="srcPay"></dd></div>
+        <div><dt>What is left after living in the US</dt><dd id="srcLiving"></dd></div>
+        <div><dt>The loan offer</dt><dd>Yours, from your lender: the rate, the years to repay, the months before the first payment and the currency.</dd></div>
+        <div><dt>Pay at home</dt><dd>Yours. GradBuddy covers US colleges only and has no figure for pay in other countries.</dd></div>
+        <div><dt>Exchange rate</dt><dd>Yours: the rate you type for today, and the yearly change you set on the slider. This page never predicts it. The slider starts at no change.</dd></div>
+        <div><dt>US work permission</dt><dd>US Citizenship and Immigration Services, page on Optional Practical Training for students, last updated 25 November 2024 and read on 24 December 2026. Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Rules can change, and permission is not certain for any one student.</dd></div>
+      </dl>
+
+      <div class="sums">
+        <h3>How the sums work</h3>
+        <ul>
+          <li>Each year's cost, less what you already have, is borrowed at the start of that year. A loan in home money uses the exchange rate of that year.</li>
+          <li>Interest before the first payment is simple interest, added once.</li>
+          <li>Each month you pay the share of pay you chose, and never less than the lender asks. Paying extra is free.</li>
+          <li>When your share of pay is less than the lender asks, that month is short. A path is covered only when no month is short.</li>
+          <li>When you go home, the lender spreads what is left over the months that remain.</li>
+          <li>There is no gap between the course and the job, in either country.</li>
+          <li>Pay at home does not count the extra experience from years worked in the US.</li>
+          <li id="sumsStart">The course starts in September.</li>
+        </ul>
+      </div>
+
+      <p class="advice">This is not financial advice. It does not tell you what to choose.</p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>Stay or Return. Made by Garv for Cosmo Hacks 2026. College figures come from the GradBuddy Plan API.</p>
+    <p>Nothing is stored and nothing is tracked. Your name is never asked for. The college and subject go to GradBuddy when you pick them, and your loan figures go only when you press an Ask GradBuddy button.</p>
+  </footer>
+
+  <aside class="stub" id="stub" aria-label="Short summary" hidden>
+    <a href="#top" class="stub__in wrap fade">
+      <span class="stub__cell stub__cell--stay"><b>Stay</b><span id="stubStay"></span></span>
+      <span class="stub__cell stub__cell--return"><b>Return</b><span id="stubReturn"></span></span>
+      <span class="stub__cell"><b>US work needed</b><span id="stubNeed"></span></span>
+    </a>
+  </aside>
+
+  <p class="sr" id="announce" role="status" aria-live="polite"></p>
+</body>
+</html>
