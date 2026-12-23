@@ -435,7 +435,6 @@ function paintResult(g) {
   const verdict = (path, payName, pct) => {
     if (noLoan) return ['No loan needed', 'What you already have covers the whole cost.', 'No loan'];
     if (path.clears) {
-      const early = last - path.clearedMonth;
       return [
         `Paid off by ${when(path.clearedMonth)}`,
         `${pct} of ${payName} covers every payment.`,
@@ -631,9 +630,11 @@ function paintSliders(g) {
   const mark = $('livingMark');
   mark.hidden = !(left > 0 && left <= 1);
   if (!mark.hidden) mark.style.setProperty('--at', left);
-  $('livingNote').textContent = mark.hidden
+  const area = state.facts?.livingArea ? ` in ${state.facts.livingArea}` : '';
+  if (typeof left === 'number' && left <= 0) $('livingNote').textContent = `You choose this share. GradBuddy estimates that nothing is left of this pay after tax and basic living${area}.`;
+  else $('livingNote').textContent = mark.hidden
     ? 'You choose this share. GradBuddy gave no estimate of living costs here.'
-    : `The dotted mark at ${percent(left, 0)} is GradBuddy's estimate of what is left after tax and basic living${state.facts.livingArea ? ` in ${state.facts.livingArea}` : ''}.`;
+    : `The dotted mark at ${percent(left, 0)} is GradBuddy's estimate of what is left after tax and basic living${area}.`;
 
   const cur = state.currency;
   const rate = (v) => `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(v)} ${cur}`;
@@ -660,7 +661,9 @@ function paintSources(g) {
     $('srcPay').textContent = own.has('usPay') ? `Your figure. GradBuddy's own figure was ${money(facts.usPay)}.` : payText;
     $('srcLiving').textContent = facts.leftAfterLiving > 0
       ? `GradBuddy estimates that ${percent(facts.leftAfterLiving)} of pay is left after tax and basic living${facts.livingArea ? ` in ${facts.livingArea}` : ''}. It is the dotted mark on the US share slider.`
-      : 'GradBuddy gave no estimate for the area around this college.';
+      : typeof facts.leftAfterLiving === 'number'
+        ? `GradBuddy estimates that nothing is left of this pay after tax and basic living${facts.livingArea ? ` in ${facts.livingArea}` : ''}.`
+        : 'GradBuddy gave no estimate for the area around this college.';
     $('staySrc').textContent = own.has('usPay')
       ? 'US pay: your figure.'
       : `US pay: GradBuddy, ${PAY_FROM[facts.payFrom] ?? 'this college'}. It counts graduates who received US federal aid, which most foreign students cannot get.${years}`;
@@ -684,8 +687,12 @@ function paintStub() {
 // ---------------------------------------------------------------------------------------------
 // GradBuddy: one call at a time, only on a pick or a click
 
-function begin() {
+function cancelFlight() {
   flight?.abort();
+  flight = null;
+}
+function begin() {
+  cancelFlight();
   flight = new AbortController();
   return flight;
 }
@@ -743,6 +750,7 @@ function fillSubjects(placeholder, list = [], chosen = '') {
 }
 
 function pickCollege(college) {
+  cancelFlight(); // an older answer must never land under the new college, even when this one is already known
   state.college = college;
   state.subject = null;
   state.subjects = [];
@@ -789,6 +797,7 @@ function gotSubjects(list) {
 }
 
 function pickSubject(code) {
+  cancelFlight();
   if (code === 'load') {
     subjectCache.delete(state.college.id);
     state.subject = null;
@@ -797,7 +806,10 @@ function pickSubject(code) {
     return loadSubjects();
   }
   state.subject = state.subjects.find((s) => s.code === code) ?? null;
-  if (!state.subject) return update();
+  if (!state.subject) {
+    setLookup(null);
+    return update();
+  }
   return loadFacts();
 }
 
@@ -1038,8 +1050,7 @@ function setUpCollegeSearch() {
 // Starting points
 
 function resetCommon() {
-  flight?.abort();
-  flight = null;
+  cancelFlight();
   state.own.clear();
   state.loanCurrency = 'home';
   state.usShare = 0.2;

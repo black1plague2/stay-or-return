@@ -60,6 +60,8 @@ test('second opinion sends home pay in dollars, and only trusts GradBuddy links'
   assert.equal(sent.starting_income, 12000);
   assert.equal(sent.max_dti, 0.4);
   assert.equal(sent.parent_contribution, 5000);
+  await secondOpinion({ input, place: 'us', facts: null, ...where }, { fetcher: answer('') });
+  assert.deepEqual([sent.tuition, sent.room_and_board, sent.other_expenses], [60000, 0, 0]);
   for (const bad of ['https://gradbuddy.io.evil.com/', 'javascript:alert(1)', 'http://gradbuddy.io/', undefined]) assert.equal((await ask(bad)).url, null);
   await assert.rejects(secondOpinion({ input: { ...input, homePay: 0 }, place: 'home', facts, ...where }), kind('noanswer'));
 });
