@@ -52,9 +52,11 @@ test('second opinion sends home pay in dollars, and only trusts GradBuddy links'
   const input = { years: 2, yearCost: 60000, costRise: 0.03, covered: 10000, rate: 0.11, termYears: 10, fxToday: 100, usPay: 9, usRise: 0, usShare: 0.2, homePay: 1200000, homeRise: 0.05, homeShare: 0.4 };
   const facts = { yearCost: 60000, tuition: 40000, housing: 15000, other: 5000 };
   let sent;
-  const answer = (url) => async (_, o) => { sent = JSON.parse(o.body).person; return reply(200, { explanation: { kind: 'no-plan', title: 'T' }, link: { url } })(); };
+  let body;
+  const answer = (url) => async (_, o) => { body = JSON.parse(o.body); sent = body.person; return reply(200, { explanation: { kind: 'no-plan', title: 'T' }, link: { url } })(); };
   const ask = (url) => secondOpinion({ input, place: 'home', facts, ...where }, { fetcher: answer(url) });
   assert.equal((await ask('https://uat.gradbuddy.io/x')).url, 'https://uat.gradbuddy.io/x');
+  assert.equal(body.partner, 'stay-or-return');
   assert.equal(sent.starting_income, 12000);
   assert.equal(sent.max_dti, 0.4);
   assert.equal(sent.parent_contribution, 5000);

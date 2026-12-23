@@ -1,8 +1,10 @@
 // Talks to the GradBuddy Plan API (https://plan.gradbuddy.io/docs) straight from the browser.
-// Nothing about who the student is goes out: a college, a subject and figures, never a name.
+// Nothing about who the student is goes out: this app's name, a college, a subject and figures, never a person's name.
 // Every failure comes back as a named state, so the page always has something true to say.
 
 const API = 'https://plan.gradbuddy.io';
+// GradBuddy asks apps to say who is calling. It never changes the plan.
+const APP_NAME = 'stay-or-return';
 const FILED = ['reported', 'modeled'];
 const TIMEOUT_MS = 25000;
 
@@ -55,6 +57,7 @@ export async function collegeFacts({ collegeId, collegeState, subjectCode }, opt
   const answer = await call('/v1/plan', {
     ...options,
     body: {
+      partner: APP_NAME,
       person: {
         college: String(collegeId), major: subjectCode, degree_type: 'masters', state: outsideState(collegeState),
         // Needed by the API to guess US grants. The empty scholarships list switches that guess off.
@@ -101,6 +104,7 @@ export async function secondOpinion({ input, place, collegeId, collegeState, sub
   const answer = await call('/v1/plan', {
     ...options,
     body: {
+      partner: APP_NAME,
       person: {
         college: String(collegeId), major: subjectCode, degree_type: 'masters', state: outsideState(collegeState),
         family_income: 0, scholarships: [],
