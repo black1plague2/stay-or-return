@@ -76,7 +76,7 @@ There are no accounts, and nothing is stored or tracked. The page never asks for
 
 ## How AI was used
 
-Garv chose the idea from a researched list and made the decisions. Claude, an AI assistant by Anthropic, did the research and wrote the code, the tests, the page design and the first draft of the words. The app itself uses no AI: every answer is plain arithmetic you can check.
+Garv chose the idea from a researched list and decides what is built and sent. Claude, an AI assistant by Anthropic, did the research and wrote the code, the tests, the page design and the first draft of the words. The app itself uses no AI: every answer is plain arithmetic you can check.
 
 ## Not financial advice
 
