@@ -38,7 +38,7 @@ A pair **fails** on anything else: no pay, a US average, an average over all sub
 | 9 | Illinois Tech, Computer Science | $114,560 | this college's graduates | $65,257 | pass |
 | 10 | Johns Hopkins, Public Health | $87,063 | this college's graduates | $98,665 | pass |
 
-Every raw answer, with the exact question sent, is in [`kill-test/`](kill-test). Run again with `node scripts/kill_test.mjs`.
+Every raw answer, with the exact question sent, is in [`kill-test/`](kill-test). To ask again, run `node scripts/ask_ten_colleges.mjs --overwrite`. Without that word it refuses to touch the saved answers.
 
 ## What the test taught us
 1. **Both fails are filing codes, not missing data.** Northeastern files its computing master's under "Computer and Information Sciences, General" (college figure $146,510). UT Dallas has college figures for the same general code and for "Information Science/Studies". The app must list only the subjects a college really files, so a student never lands on a US average by accident.
