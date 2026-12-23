@@ -1,0 +1,40 @@
+# Figures we quote
+
+The readme, the entry text and the video take their numbers from here. The first table is printed by `node scripts/results.mjs`, with no network. If a figure changes, change it everywhere.
+
+## The example student (made up)
+Electrical Engineering master's at Arizona State University Campus Immersion, two years. $20,000 already saved. A home bank offers 11.5 percent over 15 years, first payment six months after the course. 90 rupees to the dollar, which is not today's rate. Home pay of ₹15,00,000 a year rising 8 percent. They put 20 percent of US pay, or 40 percent of home pay, to the loan.
+
+| Figure | Value |
+|---|---|
+| First year cost, from GradBuddy | $54,534 |
+| First year US pay, from GradBuddy | $138,844 |
+| Borrowed | $90.9K, or ₹81.8 lakh |
+| The lender asks each month | ₹1,17,420 |
+| **Stay** | paid off by February 2035 |
+| **Return** | short by ₹67,420 a month at first, and short in 138 of 180 months |
+| Home pay alone can carry | ₹34.8 lakh, 43 percent of the loan |
+| **US work needed before home pay covers every payment** | **4 years** |
+
+The four years belong to this student, not to everyone:
+
+| Change one thing | US work needed |
+|---|---|
+| Put 30 percent of US pay to the loan | 3 years |
+| Put 40 percent of US pay to the loan | 2 years |
+| The dollar costs 3 percent more each year | still 4 years |
+| The same, but the loan is in dollars | still 4 years, and going straight home is now short in all 180 months |
+
+## GradBuddy's own answer, asked live on 23 Dec 2026
+- Staying: "Debt-free by 2034." GradBuddy counts the first payment earlier, so its year is slightly sooner.
+- Going home: "Paying this back would take more than your budget."
+
+## US work permission
+Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Source: [USCIS](https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students), read on 24 Dec 2026. Read it again before recording.
+
+## Checks
+- 32 tests: 30 pass, 2 are skipped because GradBuddy found no plan for those two colleges.
+- Two cases worked out by a separate route match to the cent.
+- The loan sums agree with GradBuddy's saved answers for the eight colleges where it found a plan.
+- Kill test: 8 of 10 college and subject pairs had pay figures for that college.
+- 2,040 US colleges in the search.
