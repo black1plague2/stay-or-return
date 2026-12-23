@@ -1,0 +1,236 @@
+{
+ "asked": {
+  "person": {
+   "college": 162928,
+   "major": "51.22",
+   "state": "NY",
+   "degree_type": "masters",
+   "family_income": 25000,
+   "scholarships": [],
+   "show_federal_loans": false,
+   "show_private_loans": true,
+   "loan_offers": [
+    {
+     "provider_name": "Home bank",
+     "rate": 0.115,
+     "term_years": 15
+    }
+   ],
+   "max_dti": 0.5
+  }
+ },
+ "status": 200,
+ "answer": {
+  "version": "2026.11.09",
+  "engine": "highs-wasm",
+  "person": {
+   "starting_income": 87063,
+   "parent_contribution": 0,
+   "student_employment_contribution": 0,
+   "tuition": 72184,
+   "room_and_board": 22471,
+   "other_expenses": 4010,
+   "scholarships": [],
+   "graduation_time": 2,
+   "major": "Public Health",
+   "income_appreciation": 0.03,
+   "tuition_increase_rate": 0.037,
+   "max_dti": 0.5,
+   "subsidized_loan_eligible": false,
+   "show_federal_loans": false,
+   "show_private_loans": true,
+   "federal_repayment_plan": "standard",
+   "federal_subsidized_rate": 0.0652,
+   "federal_unsubsidized_rate": 0.0807,
+   "loan_offers": [
+    {
+     "provider_name": "Home bank",
+     "rate": 0.115,
+     "term_years": 15
+    }
+   ],
+   "preexisting_debt": [],
+   "minimum_payment_only": false,
+   "show_parent_plus": false,
+   "parent_plus_rate": 0.0907,
+   "borrower_level": "graduate",
+   "starting_income_source": {
+    "source": "school_major",
+    "data_year": 2022,
+    "projected_to_year": 2029
+   }
+  },
+  "context": {
+   "college_id": "162928",
+   "college_name": "Johns Hopkins University",
+   "degree_type": "masters",
+   "cip_code": "51.22",
+   "state": "NY",
+   "housing": "on_campus",
+   "major_family": null
+  },
+  "defaults": {
+   "college": {
+    "id": "162928",
+    "name": "Johns Hopkins University",
+    "state": "MD",
+    "sector": "private",
+    "matched": "id"
+   },
+   "costs": {
+    "tuition": 72184,
+    "room_and_board": 22471,
+    "other_expenses": 4010,
+    "total": 98665,
+    "housing": "on_campus",
+    "default_housing": "on_campus",
+    "growth_rate": 0.037,
+    "years": 2
+   },
+   "aid": {
+    "grants": 0,
+    "free_tuition": false,
+    "full_cost_of_attendance": false,
+    "income_basis": "given",
+    "state": "NY"
+   },
+   "salary": {
+    "amount": 87063,
+    "major": "Public Health",
+    "cip_code": "51.22",
+    "basis": {
+     "source": "school_major",
+     "data_year": 2022,
+     "projected_to_year": 2029
+    },
+    "offering": "reported",
+    "major_family": null
+   },
+   "notes": [],
+   "filled": [
+    "starting_income",
+    "parent_contribution",
+    "student_employment_contribution",
+    "tuition",
+    "room_and_board",
+    "other_expenses",
+    "graduation_time",
+    "income_appreciation",
+    "tuition_increase_rate",
+    "subsidized_loan_eligible",
+    "federal_repayment_plan",
+    "federal_subsidized_rate",
+    "federal_unsubsidized_rate",
+    "preexisting_debt",
+    "minimum_payment_only",
+    "show_parent_plus",
+    "parent_plus_rate",
+    "borrower_level",
+    "starting_income_source",
+    "major (the planner's name for it)"
+   ]
+  },
+  "payment_limit": {
+   "limit_payments_practical": false,
+   "guideline_share": 0.5,
+   "practical_share": null,
+   "living_state": null,
+   "living_metro": null,
+   "applied": false
+  },
+  "outcome": {
+   "kind": "no-plan",
+   "reason": "over-budget",
+   "problem": "over-budget",
+   "borrowed_if_funded": {
+    "borrowed": 200981,
+    "borrowed_by_year": [
+     98665,
+     102316
+    ],
+    "existing_debt": 0,
+    "loans": []
+   },
+   "college_years": 2,
+   "minimum_feasible_budget": null,
+   "unfunded_amount": 2315.6,
+   "gap_note": null
+  },
+  "result": {
+   "borrowing_strategy": {},
+   "total_cost": 0,
+   "total_borrowed": 0,
+   "monthly_payments": {},
+   "total_monthly_payments": [],
+   "monthly_balances": {},
+   "monthly_interest_paid": {},
+   "success": false,
+   "error": "Your available loan sources can only cover $198,665 of the $200,981 you need to borrow.",
+   "unfunded_amount": 2315.6,
+   "exact_finished": true
+  },
+  "minimum": {
+   "borrowing_strategy": {},
+   "total_cost": 0,
+   "total_borrowed": 0,
+   "monthly_payments": {},
+   "total_monthly_payments": [],
+   "monthly_balances": {},
+   "monthly_interest_paid": {},
+   "success": false,
+   "error": "Your available loan sources can only cover $198,665 of the $200,981 you need to borrow.",
+   "unfunded_amount": 2315.6,
+   "exact_finished": true
+  },
+  "lowest_fixed_payment": null,
+  "headline": {
+   "kind": "infeasible",
+   "borrowed": {
+    "borrowed": 200981,
+    "borrowed_by_year": [
+     98665,
+     102316
+    ],
+    "existing_debt": 0,
+    "loans": []
+   },
+   "college_years": 2
+  },
+  "model": null,
+  "explanation": {
+   "kind": "no-plan",
+   "title": "Paying this back would take more than your budget",
+   "lead": "We couldn't make the minimum payments work on 50% of your expected $87,063/year starting salary.",
+   "details": [],
+   "reason": "You might have trouble repaying: the minimum payments on these loans are more than your budget. The Loans step has a few ways to fix that.",
+   "fixes": [
+    {
+     "key": "earn",
+     "title": "Earn or save while in school",
+     "body": "A part-time or summer job, or new scholarships, shrinks what you borrow and the interest on it.",
+     "amount": "About $2,400 more a year from family, work or scholarships closes the gap."
+    },
+    {
+     "key": "school",
+     "title": "Same major, different school",
+     "body": "In-state public schools tend to be the cheapest. A program that costs less or gives more aid means borrowing less."
+    },
+    {
+     "key": "major",
+     "title": "Different major, same school",
+     "body": "A major with higher early-career pay raises what you can afford to borrow."
+    }
+   ]
+  },
+  "link": {
+   "url": "https://uat.gradbuddy.io/undergrad-planner?plan=H4sIAAAAAAAAA21TTY_cNgz9KwKRo7CwvTtfvvay6KHopYegCARa4oyVyKJBSZOdLua_F7JnMts0N4mPFB8fn97hDH2nYYb-HVJGyT6ejI-WJ4J-v2u2zxpmFIrZWI5Z_FCy5wh9oyHl4ipA0xz4Mv0yJxe_nnddu3_RIMyTwejMwCgO-q572bUaOI8kht5miokS9C9NWxvYkQNKGv2coP_7i4aToCtYXzTZV4qdhgm_skAPf5YheKteCUMeQcM6hcF5FrIeb5SemucfrOqgQpjICGZawV198M247Ot9oyGVIXnn_yFnAmM0FPzJD4GgP2JIpCGN_N0cyZFgWFLSf6FZ_Bkz3aEshTTc84VmXKWbA0bo6xKiq9I8cj4w-MFzu-keCSX-KmXf7DQslPl4JKkKvsMsfPaOxESs8sErT6QGjN9Aw72ybTcaMslkLoS1rt1cv2iYhejNp8Uhjoa8bmTy0U9lMvcxOIbLT_Ov9plDeQjzIfYgfKiEBxbh7yQm0JkC9PeVE-ifDWoSF7G0WPd2WizDwaye0OAw4zIF9F3TVaMLfyWbyZnMD-BwvWqQ-tDavvZIuRI7XaB_v2rInDEYyymvtl6uN65uCU0c8xgudyHSx7r_Y4t0t-iAAaOlW8U96mMmoZTNjN6tUCrWUnqoSCKL8z9zEYVn9AGHQKruXK2KJGUxqroTZflMoj61h73ebjeKjyqPpD51TaMP-1ZduKhI5FRmtc71pH7jmKpZFEUcgo8ndfPy0iIpFiXkiq1IlSY9gYYSjyU6cgYnLjFD3z23m6etBnpDm83RR5_Gqln9CFcNtk4H7bY7dHvQYOsn-J3HmNQrz998TOqv6M8kyedL3WiGHiZMuTq6Vs-1en_Y7tpm37aVQIIe_vgMGkbogaOxOM0lwfVfX3i7Su0EAAA&sig=uJNwET5SnDPsUdraGPWquHNIhQ6B4FWA6S4N6BsfXaBIDZMm2WwRusCatwqwNU9oP2iTOiRiMySP7ySfEkqFNA",
+   "partner": null,
+   "note": "Opens this exact plan on uat.gradbuddy.io, with the student's details but not the family income. The numbers change only if the student changes something."
+  },
+  "partner_note": "Building something with this? Send \"partner\": \"your-app-name\" next to person, with your app's name, so we know who you are. It's optional.",
+  "solver": {
+   "timed_out": false,
+   "exhaustive": true
+  }
+ }
+}

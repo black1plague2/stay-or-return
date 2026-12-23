@@ -1,0 +1,242 @@
+{
+ "asked": {
+  "person": {
+   "college": 123961,
+   "major": "11.07",
+   "state": "NY",
+   "degree_type": "masters",
+   "family_income": 25000,
+   "scholarships": [],
+   "show_federal_loans": false,
+   "show_private_loans": true,
+   "loan_offers": [
+    {
+     "provider_name": "Home bank",
+     "rate": 0.115,
+     "term_years": 15
+    }
+   ],
+   "max_dti": 0.5
+  }
+ },
+ "status": 200,
+ "answer": {
+  "version": "2026.11.09",
+  "engine": "highs-wasm",
+  "person": {
+   "starting_income": 165472,
+   "parent_contribution": 0,
+   "student_employment_contribution": 0,
+   "tuition": 79751,
+   "room_and_board": 22226,
+   "other_expenses": 3575,
+   "scholarships": [],
+   "graduation_time": 2,
+   "major": "Computer Science",
+   "income_appreciation": 0.03,
+   "tuition_increase_rate": 0.037,
+   "max_dti": 0.5,
+   "subsidized_loan_eligible": false,
+   "show_federal_loans": false,
+   "show_private_loans": true,
+   "federal_repayment_plan": "standard",
+   "federal_subsidized_rate": 0.0652,
+   "federal_unsubsidized_rate": 0.0807,
+   "loan_offers": [
+    {
+     "provider_name": "Home bank",
+     "rate": 0.115,
+     "term_years": 15
+    }
+   ],
+   "preexisting_debt": [],
+   "minimum_payment_only": false,
+   "show_parent_plus": false,
+   "parent_plus_rate": 0.0907,
+   "borrower_level": "graduate",
+   "starting_income_source": {
+    "source": "school_major",
+    "data_year": 2022,
+    "projected_to_year": 2029
+   }
+  },
+  "context": {
+   "college_id": "123961",
+   "college_name": "University of Southern California",
+   "degree_type": "masters",
+   "cip_code": "11.07",
+   "state": "NY",
+   "housing": "on_campus",
+   "major_family": {
+    "name": "Computer Science",
+    "cip_code": "11.07"
+   }
+  },
+  "defaults": {
+   "college": {
+    "id": "123961",
+    "name": "University of Southern California",
+    "state": "CA",
+    "sector": "private",
+    "matched": "id"
+   },
+   "costs": {
+    "tuition": 79751,
+    "room_and_board": 22226,
+    "other_expenses": 3575,
+    "total": 105552,
+    "housing": "on_campus",
+    "default_housing": "on_campus",
+    "growth_rate": 0.037,
+    "years": 2
+   },
+   "aid": {
+    "grants": 0,
+    "free_tuition": false,
+    "full_cost_of_attendance": false,
+    "income_basis": "given",
+    "state": "NY"
+   },
+   "salary": {
+    "amount": 165472,
+    "major": "Computer Science",
+    "cip_code": "11.07",
+    "basis": {
+     "source": "school_major",
+     "data_year": 2022,
+     "projected_to_year": 2029
+    },
+    "offering": "reported",
+    "major_family": {
+     "name": "Computer Science",
+     "cip_code": "11.07"
+    }
+   },
+   "notes": [],
+   "filled": [
+    "starting_income",
+    "parent_contribution",
+    "student_employment_contribution",
+    "tuition",
+    "room_and_board",
+    "other_expenses",
+    "graduation_time",
+    "income_appreciation",
+    "tuition_increase_rate",
+    "subsidized_loan_eligible",
+    "federal_repayment_plan",
+    "federal_subsidized_rate",
+    "federal_unsubsidized_rate",
+    "preexisting_debt",
+    "minimum_payment_only",
+    "show_parent_plus",
+    "parent_plus_rate",
+    "borrower_level",
+    "starting_income_source",
+    "major (the planner's name for it)"
+   ]
+  },
+  "payment_limit": {
+   "limit_payments_practical": false,
+   "guideline_share": 0.5,
+   "practical_share": null,
+   "living_state": null,
+   "living_metro": null,
+   "applied": false
+  },
+  "outcome": {
+   "kind": "no-plan",
+   "reason": "over-budget",
+   "problem": "over-budget",
+   "borrowed_if_funded": {
+    "borrowed": 215009,
+    "borrowed_by_year": [
+     105552,
+     109457
+    ],
+    "existing_debt": 0,
+    "loans": []
+   },
+   "college_years": 2,
+   "minimum_feasible_budget": null,
+   "unfunded_amount": 15009.42,
+   "gap_note": null
+  },
+  "result": {
+   "borrowing_strategy": {},
+   "total_cost": 0,
+   "total_borrowed": 0,
+   "monthly_payments": {},
+   "total_monthly_payments": [],
+   "monthly_balances": {},
+   "monthly_interest_paid": {},
+   "success": false,
+   "error": "Your available loan sources can only cover $200,000 of the $215,009 you need to borrow.",
+   "unfunded_amount": 15009.42,
+   "exact_finished": true
+  },
+  "minimum": {
+   "borrowing_strategy": {},
+   "total_cost": 0,
+   "total_borrowed": 0,
+   "monthly_payments": {},
+   "total_monthly_payments": [],
+   "monthly_balances": {},
+   "monthly_interest_paid": {},
+   "success": false,
+   "error": "Your available loan sources can only cover $200,000 of the $215,009 you need to borrow.",
+   "unfunded_amount": 15009.42,
+   "exact_finished": true
+  },
+  "lowest_fixed_payment": null,
+  "headline": {
+   "kind": "infeasible",
+   "borrowed": {
+    "borrowed": 215009,
+    "borrowed_by_year": [
+     105552,
+     109457
+    ],
+    "existing_debt": 0,
+    "loans": []
+   },
+   "college_years": 2
+  },
+  "model": null,
+  "explanation": {
+   "kind": "no-plan",
+   "title": "Paying this back would take more than your budget",
+   "lead": "We couldn't make the minimum payments work on 50% of your expected $165,472/year starting salary.",
+   "details": [],
+   "reason": "You might have trouble repaying: the minimum payments on these loans are more than your budget. The Loans step has a few ways to fix that.",
+   "fixes": [
+    {
+     "key": "earn",
+     "title": "Earn or save while in school",
+     "body": "A part-time or summer job, or new scholarships, shrinks what you borrow and the interest on it.",
+     "amount": "About $9,500 more a year from family, work or scholarships closes the gap."
+    },
+    {
+     "key": "school",
+     "title": "Same major, different school",
+     "body": "In-state public schools tend to be the cheapest. A program that costs less or gives more aid means borrowing less."
+    },
+    {
+     "key": "major",
+     "title": "Different major, same school",
+     "body": "A major with higher early-career pay raises what you can afford to borrow."
+    }
+   ]
+  },
+  "link": {
+   "url": "https://uat.gradbuddy.io/undergrad-planner?plan=H4sIAAAAAAAAA21UTY_bOAz9KwLRozBwPPmY-DqXPe2l2EOxKATaYhJ1ZdGgpHSyg_z3Be2kmW17s_hI6vHxye9whq61MEH3DrmglJCOLqSBR4Jutd2sd4qiUCpu4FQk9LUETtA1FnKpXgEap8iX8bc5pYble7ffbVYWhHl0mLzrGcVD17Ztu7XA5UTi6G2ilClD97zZbSzk4cQRJZ_ClKH7-6uFo6CvqB1dCcqxtTDiNxbo4JXHqRYS83kIlAYCC8skDqdJaAh4Y_XUPP8gpsMKYSYnWGgBd9rzzfkS9Kw8ap-DD_-Sd5ExOYrhGPpI0B0wZrKQT_zdHciTYJxT8v-hScIZC92hIpUs3POFJlzUmyIm6HQRyas6j5wPDH7w3G7aR0JNv0t5aXYWZsp8OJCoiO8wCZ-DJ3EJVUH4g0cyPaZ_wMK9crXaWCgko7sQat1qc_1qYRKit5Bnl3jqy7KUMaQw1tHdx-AULz_NvzhoivUhzIfYg_BeCfcswt9JXKQzRejuW9eN_mRSl7nKQLN9b1-zazi6xRYWPBacp4CubVq1s_A3Ggp5V_gB7K9XC6KNluv1jlyU2PEC3fvVQuGC0Q2cy-Ls-Xjj6ufQyKmc4uUuRP5Y9ys2S3eL9hgxDXSruEdDKiSUi5sw-AXKdRgoP1Qkkdn8X7iKwTOGiH0kozs3iyLZDJiM7sQMfCYxn9qmsU3TGD6YciLzqV1tbNPszYWrSUTeFDbLXE_mlVNWsxhK2MeQjubm5fmKbFiMkK-DIipNfgILNR1q8uQdjlxTUfc0zf5p3VqgNxyKO4QU8klV06dwtTDofLBqn_fbFVgY9Bn8lcKZJIdyUaafueo_IplXjOHAkgLqcgt0MGIuam5tM2mb3Xr9sl1vX3bKJUMHf34BCyfogJMbcJxqhut_dwpZ4_wEAAA&sig=pXzDlN4BJHoMc0SdYJisT16MgsVXRUdcgQJ1LQlVy0Hd2twCbjJ502w6xIn-2amObGYZRBlJYt4c3oBoKmEDoQ",
+   "partner": null,
+   "note": "Opens this exact plan on uat.gradbuddy.io, with the student's details but not the family income. The numbers change only if the student changes something."
+  },
+  "partner_note": "Building something with this? Send \"partner\": \"your-app-name\" next to person, with your app's name, so we know who you are. It's optional.",
+  "solver": {
+   "timed_out": false,
+   "exhaustive": true
+  }
+ }
+}
