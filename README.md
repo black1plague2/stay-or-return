@@ -2,7 +2,7 @@
 
 **See one student loan two ways before you sign it: if you get a job in the US, and if you go home.**
 
-Many students borrow from a bank at home to pay for a master's degree in the US. Every calculator we found works out the monthly payment and stops there. It does not say what happens if the student has to go home and repay the loan from home pay.
+Many students borrow from a bank at home to pay for a master's degree in the US. Many loan calculators stop at the monthly payment. Some sites do warn about repaying from home pay. We found none that works it out for the college and subject a student has chosen.
 
 Stay or Return puts both outcomes side by side. It also answers the question in between: **how many years of US work would it take before home pay can cover the rest?**
 
@@ -14,9 +14,9 @@ A made up student takes a two year Electrical Engineering master's at Arizona St
 |---|---|
 | The loan is paid off by February 2035 | They are short by ₹67,420 a month at first |
 
-This student needs **4 years** of US work before home pay covers every payment. US work permission after a degree is [usually up to one year, and up to three for some science and engineering degrees](https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students). Rules can change.
+This student needs **4 years** of US work before home pay covers every payment. US work permission after a degree is [usually up to one year, and up to three for some science and engineering degrees](https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students). This permission is called OPT. Rules can change: in October 2026 the US [proposed large new fees](https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees) for it.
 
-The answer moves with the figures. If the same student puts 40 percent of US pay to the loan, it takes 2 years.
+The answer moves with the figures. If the same student puts 40 percent of US pay to the loan, not 20, it takes 2 years. If the lender does not lower the payment when they go home, it takes 6.
 
 ## How it works
 
@@ -37,7 +37,8 @@ flowchart LR
 
 ## What is different
 
-- **It looks past the monthly payment.** The same loan is set against US pay and against home pay.
+- **It measures the distance.** It works out the years of US work needed, and sets them beside the years usually allowed.
+- **It is about your choice.** Cost and US pay are for the college and subject you pick, in 30 home currencies.
 - **It never guesses the exchange rate.** You set today's rate and how it might move.
 - **It says where every figure comes from**, and when there is no answer.
 - **It takes no side.** Staying is not shown as good, and going home is not shown as bad.

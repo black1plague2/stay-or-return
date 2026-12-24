@@ -13,7 +13,8 @@ Electrical Engineering master's at Arizona State University Campus Immersion, tw
 | The lender asks each month | ₹1,17,420 |
 | **Stay** | paid off by February 2035 |
 | **Return** | short by ₹67,420 a month at first, and short in 138 of 180 months |
-| Home pay alone can carry | ₹34.8 lakh, 43 percent of the loan |
+| Home pay needed to cover the first payment | ₹35.2 lakh a year |
+| Home pay alone can cover | ₹34.8 lakh, 43 percent of the loan |
 | **US work needed before home pay covers every payment** | **4 years** |
 
 The four years belong to this student, not to everyone:
@@ -22,6 +23,8 @@ The four years belong to this student, not to everyone:
 |---|---|
 | Put 30 percent of US pay to the loan | 3 years |
 | Put 40 percent of US pay to the loan | 2 years |
+| Put only 20 percent of home pay to the loan | 5 years |
+| The lender keeps the same monthly payment after the student goes home | 6 years, by repaying all of it in the US |
 | The dollar costs 3 percent more each year | still 4 years |
 | The same, but the loan is in dollars | still 4 years, and going straight home is now short in all 180 months |
 
@@ -30,10 +33,18 @@ The four years belong to this student, not to everyone:
 - Going home: "Paying this back would take more than your budget."
 
 ## US work permission
-Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Source: [USCIS](https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students), read on 24 Dec 2026. Read it again before recording.
+Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Source: [USCIS](https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students), read on 24 Dec 2026. Read it again before recording. The name of this permission is OPT.
+
+**A proposal to watch:** on 8 Oct 2026 the US Department of Homeland Security [proposed fees](https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees) of $70,000 for a first OPT and $30,000 for any later one. Comments closed on 9 Nov 2026. It was still listed as a proposal on 24 Dec 2026. Our sums do not include it.
+
+## Other tools, opened on 24 Dec 2026
+- [Credit Compass](https://creditcompass-black.vercel.app/blog/us-ms-still-worth-it-roi-2026): an article with one example of going back to India. Its calculator, as described on its page, sets a payment against income.
+- [GradPilot](https://gradpilot.com/news/us-masters-loan-return-home-scenario): an article with one example of a loan repaid from home. No calculator.
+- [GyanDhan](https://www.gyandhan.com/estimate-future-earnings): a calculator that compares savings in India and abroad, using averages for groups of colleges. Its result did not load for us.
+- None of the three says it works out the years of US work needed, for a chosen college and subject. IMFS has a calculator too, which we did not open.
 
 ## Checks
-- 32 tests: 30 pass, 2 are skipped because GradBuddy found no plan for those two colleges.
+- 35 tests: 33 pass, 2 are skipped because GradBuddy found no plan for those two colleges.
 - Two cases worked out by a separate route match to the cent.
 - The loan sums agree with GradBuddy's saved answers for the eight colleges where it found a plan.
 - Kill test: 8 of 10 college and subject pairs had pay figures for that college.
