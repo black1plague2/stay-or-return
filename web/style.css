@@ -431,6 +431,7 @@ body.is-empty .distance__side:first-child .distance__big { color: var(--ink-2); 
 }
 
 /* The two choices behind the big number */
+.distance__basis a { color: var(--ink); }
 .distance__basis { margin-top: 0.5rem; max-width: 62ch; color: var(--ink-2); font-size: 0.95rem; }
 .keep { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; margin-top: 0.4rem; cursor: pointer; }
 .keep input { width: 1.25rem; height: 1.25rem; accent-color: var(--ink); flex: none; }

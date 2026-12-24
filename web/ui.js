@@ -976,7 +976,8 @@ function searchColleges(query) {
   const found = [];
   for (const c of colleges) {
     if (!words.every((w) => c.hay.includes(w))) continue;
-    const rank = c.low.startsWith(q) || c.alias.toLowerCase() === q ? 0 : words.every((w) => c.low.includes(w)) ? 1 : 2;
+    const exact = c.low === q || c.low === `${q} university` || c.low === `university of ${q}` || c.low === `${q} college` || (c.low.startsWith(q) && c.low.endsWith('main campus'));
+    const rank = exact ? 0 : c.low.startsWith(q) || c.alias.toLowerCase() === q ? 1 : words.every((w) => c.low.includes(w)) ? 2 : 3;
     found.push([rank, c]);
   }
   found.sort((a, b) => a[0] - b[0] || a[1].name.localeCompare(b[1].name));

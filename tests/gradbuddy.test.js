@@ -37,6 +37,7 @@ test('every failure has its own name', async () => {
   await assert.rejects(facts(reply(503, { error: 'x', reason: 'solver_timeout' })), kind('slow'));
   await assert.rejects(facts(reply(503, { error: 'loading' })), kind('down'));
   await assert.rejects(facts(reply(400, { error: 'bad college' })), kind('refused'));
+  await assert.rejects(facts(reply(404, { error: 'unknown college' })), kind('refused'));
   await assert.rejects(facts(reply(502, '<html>bad gateway</html>')), kind('down'));
   await assert.rejects(facts(reply(200, '<html>not json</html>')), kind('down'));
   await assert.rejects(facts(reply(200, { defaults: { costs: { total: 5 } } })), kind('noanswer'));

@@ -47,7 +47,7 @@ async function call(path, { body, signal, fetcher = fetch } = {}) {
   const wait = Number(res.headers?.get?.('retry-after')) || data?.retry_after || null;
   if (res.status === 429 || data?.reason === 'overloaded') throw new PlanError('busy', data?.error, wait);
   if (data?.reason === 'solver_timeout') throw new PlanError('slow', data.error, wait);
-  if (res.status === 400) throw new PlanError('refused', data?.error);
+  if (res.status >= 400 && res.status < 500) throw new PlanError('refused', data?.error);
   throw new PlanError('down', data?.error, wait);
 }
 
