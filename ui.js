@@ -86,6 +86,7 @@ const state = {
   homeShare: 0.4,
   fxRise: 0,
   work: 1,
+  workMoved: false, // until the student moves the slider it stands on the answer
   keepPayment: false,
   problems: {},
   good: null, // the last complete result
@@ -228,6 +229,7 @@ function update() {
         input, out, cur: state.currency, facts: state.facts, own: new Set(state.own),
         college: state.college, subject: state.subject, startYear: state.facts?.startYear ?? nextSeptember(),
       };
+      if (!state.workMoved) state.work = out.safeAfterYears ?? MOST_YEARS;
     }
   }
   paintFields(problems);
@@ -368,6 +370,8 @@ function ledger(dl, rows) {
   }));
 }
 
+const BRIDGE = 'work in the US first, then go home';
+
 function paintEmpty() {
   $('lede').textContent = 'Fill in your figures below to see the same loan two ways.';
   for (const side of ['stay', 'return']) {
@@ -376,12 +380,15 @@ function paintEmpty() {
     $(`${side}Line`).textContent = '';
   }
   $('needBig').textContent = '?';
+  $('bridgeText').textContent = BRIDGE;
   $('needText').textContent = 'years of US work before home pay covers every payment. This appears once your figures are complete.';
   $('distanceLine').textContent = '';
   $('needBasis').textContent = '';
   $('needLine').setAttribute('d', '');
   $('haveLine').setAttribute('d', '');
   $('cols').hidden = true;
+  $('endNeed').hidden = true;
+  $('endHave').hidden = true;
   $('safeMark').hidden = true;
   $('dim').hidden = true;
   $('tip').hidden = true;
@@ -453,7 +460,8 @@ function paintResult(g) {
   const [stayV, staySub, stayShort] = verdict(stay, 'US pay', usPct);
   const [homeV, homeSub, homeShort] = verdict(goHome, 'home pay', homePct);
   $('stayVerdict').textContent = stayV;
-  $('staySub').textContent = staySub;
+  const usMonths = stay.clearedMonth - input.years * 12;
+  $('staySub').textContent = !noLoan && stay.clears ? `${staySub} That takes ${span(usMonths)} of US work after the degree.` : staySub;
   $('returnVerdict').textContent = homeV;
   $('returnSub').textContent = homeSub;
   const asks = (take, payName) => (noLoan ? '' : `The lender asks ${L(loan.payment)} a month (about ${O(loan.payment, first)}). ${take === null ? `There is no ${payName} to set against it.` : `That is ${percent(take)} of ${payName} at the first payment.`}`);
@@ -524,6 +532,7 @@ function paintResult(g) {
     else line = `That is ${count(safe - MOST_YEARS, 'year')} more than the longest US work permission usually given after a degree.`;
   }
   $('needBig').textContent = big;
+  $('bridgeText').textContent = safe > 0 ? `work ${count(safe, 'year')} in the US first, then go home` : BRIDGE;
   $('needText').textContent = needText;
   if (safe !== null && byWorkYears.slice(safe).some((p) => !p.clears)) line += ' With these figures a longer stay can leave a gap again. Move the slider to see it.';
   $('distanceLine').textContent = line;
@@ -550,6 +559,20 @@ function paintResult(g) {
   });
   $('needLine').setAttribute('d', noLoan ? '' : d.need.trim());
   $('haveLine').setAttribute('d', noLoan ? '' : d.have.trim());
+  // Name each line at its end, where there is room and the moving label is not in the way.
+  const lastAt = points.findLastIndex(Boolean);
+  const end = points[lastAt];
+  const showEnds = !noLoan && lastAt > 0 && lastAt <= 6 && state.work < lastAt;
+  for (const [id, key, other, text] of [['endNeed', 'need', 'have', 'lender asks'], ['endHave', 'have', 'need', 'home pay gives']]) {
+    const tag = $(id);
+    tag.hidden = !showEnds;
+    if (!showEnds) continue;
+    tag.textContent = `${text} ${Ls(end[key])}`;
+    tag.style.setProperty('--n', lastAt);
+    tag.style.bottom = `${y(end[key])}%`;
+    const close = Math.abs(y(end.need) - y(end.have)) < 12;
+    tag.style.translate = `0 ${close ? (end[key] > end[other] || (end[key] === end[other] && key === 'have') ? 0 : 100) : 50}%`;
+  }
   $('chartEmpty').hidden = !noLoan;
   $('chartEmpty').textContent = noLoan ? 'There is no loan, so there is nothing to show.' : '';
 
@@ -635,6 +658,7 @@ function paintSliders(g) {
   $('usShareOut').textContent = percent(state.usShare, 0);
   $('homeShareOut').textContent = percent(state.homeShare, 0);
   $('fxOut').textContent = state.fxRise === 0 ? 'No change' : `${percent(state.fxRise)} a year`;
+  $('fxRise').setAttribute('aria-valuetext', $('fxOut').textContent);
 
   const left = state.facts?.leftAfterLiving;
   const mark = $('livingMark');
@@ -1078,6 +1102,7 @@ function resetCommon() {
   state.fxRise = 0;
   state.keepPayment = false;
   state.work = 1;
+  state.workMoved = false;
   state.good = null;
   state.opinion = { us: null, home: null };
   setLookup(null);
@@ -1150,9 +1175,10 @@ function wire() {
   $('usShare').addEventListener('input', (event) => { state.usShare = Number(event.target.value) / 100; update(); });
   $('homeShare').addEventListener('input', (event) => { state.homeShare = Number(event.target.value) / 100; update(); });
   $('fxRise').addEventListener('input', (event) => { state.fxRise = Number(event.target.value) / 100; update(); });
-  $('work').addEventListener('input', (event) => { state.work = Number(event.target.value); update(); });
+  $('work').addEventListener('input', (event) => { state.work = Number(event.target.value); state.workMoved = true; update(); });
   $('keepPayment').addEventListener('change', (event) => { state.keepPayment = event.target.checked; update(); });
   $('plot').addEventListener('click', (event) => {
+    state.workMoved = true;
     const box = $('plot').getBoundingClientRect();
     state.work = Math.max(0, Math.min(MAX_WORK_YEARS, Math.round(((event.clientX - box.left) / box.width) * MAX_WORK_YEARS)));
     update();

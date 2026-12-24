@@ -46,7 +46,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 a:hover { text-decoration-thickness: 2px; }
 button, input, select { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--stay); outline-offset: 2px; }
 
 .wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--pad); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -89,6 +89,10 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Hero */
 .hero { --hero-pad: clamp(1.75rem, 4vw, 2.75rem); padding-top: clamp(1rem, 2.4vw, 1.75rem); padding-bottom: var(--hero-pad); border-top: 1px solid var(--ink); }
+.question { max-width: 68rem; font: 500 clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem)/1.3 var(--display); text-wrap: balance; }
+.intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; }
+.intro .lede { flex: 1 1 30rem; }
+.change a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
 .eyebrow { color: var(--ink-2); }
 .lede { margin-top: 0.4rem; max-width: 46rem; font: italic 1.15rem/1.45 var(--display); text-wrap: pretty; }
 
@@ -163,7 +167,9 @@ button, input, select { font: inherit; color: inherit; }
 .stem { position: absolute; left: -4px; width: 8px; bottom: 0; height: 0;
   background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 4px);
   transition: bottom 0.35s var(--ease), height 0.35s var(--ease); }
-.col.is-over .stem { left: -1px; width: 2px; background: var(--ret-fill); opacity: 0.55; }
+.col.is-over .stem { display: none; }
+.chart__end { position: absolute; left: calc(var(--n) * 10% + 12px); font-size: 0.8rem; line-height: 1.5; white-space: nowrap; }
+.chart__end--have { color: var(--ret); }
 .dot { position: absolute; left: 0; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%, 50%); transition: bottom 0.35s var(--ease); }
 .dot--need { background: var(--paper-2); border: 2px solid var(--ink); }
 .dot--have { background: var(--ret-fill); }
@@ -195,7 +201,7 @@ button, input, select { font: inherit; color: inherit; }
 .work { position: relative; }
 .work input[type="range"] { display: block; margin-top: calc(var(--half) * -1 - 1px); position: relative; z-index: 3; }
 .axis { position: relative; margin-inline: var(--half); height: 1.9rem; margin-top: -0.35rem; }
-.axis li { position: absolute; left: calc(var(--n) * 10%); transform: translateX(-50%); width: 1.7rem; height: 1.7rem; display: grid; place-items: center; font-size: 0.85rem; letter-spacing: 0; color: var(--ink-2); border-radius: 50%; transition: background-color 0.25s, color 0.25s; }
+.axis li { position: absolute; left: calc(var(--n) * 10%); transform: translateX(-50%); width: 1.7rem; height: 1.7rem; display: grid; place-items: center; font-size: 0.85rem; letter-spacing: 0; color: var(--ink-2); border-radius: 3px; transition: background-color 0.25s, color 0.25s; }
 .axis li.is-on { color: var(--ink); font-weight: 700; }
 .axis li.is-safe { background: var(--ink); color: var(--paper); }
 .axis__name { margin-top: 0.35rem; text-align: center; color: var(--ink-2); }
@@ -207,7 +213,7 @@ button, input, select { font: inherit; color: inherit; }
 .key--have { background: var(--ret-fill); }
 .key--gap { width: 8px; height: 14px; border-radius: 0; background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 4px); }
 .key--done { width: 8px; height: 8px; border-radius: 0; background: var(--stay); transform: rotate(45deg); }
-.key--safe { width: 1.05rem; height: 1.05rem; background: var(--ink); }
+.key--safe { width: 1.05rem; height: 1.05rem; border-radius: 3px; background: var(--ink); }
 
 /* Range sliders. The thumb is a 44 px touch target with a smaller drawn knob. */
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: var(--thumb); margin: 0; background: transparent; cursor: grab; touch-action: pan-y; }
@@ -453,4 +459,10 @@ html:has(body.has-stub) { scroll-padding-bottom: 5.5rem; }
     --alert: #a3341f;
     --hatch: rgb(29 27 22 / 0.55);
   }
+}
+
+/* On a phone the list of empty fields is one row to swipe, not a screen of boxes */
+@media (max-width: 480px) {
+  body.is-empty .notice__list { flex-wrap: nowrap; overflow-x: auto; }
+  body.is-empty .notice__list > * { flex: none; }
 }
