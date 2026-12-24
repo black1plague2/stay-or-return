@@ -105,6 +105,8 @@ export function monthlyBudget(input, place, month) {
  * Each month they pay the share of pay they chose, and never less than the lender asks. When the
  * share is less than the lender asks, the month is short: the gap is counted, and the loan is still
  * followed as if someone filled it, so the totals stay the lender's own.
+ *
+ * On going home the lender lowers the payment to fit what is left, unless `input.keepPayment` is true.
  */
 export function followLoan(input, workYears, loan = buildLoan(input)) {
   const r = input.rate / 12;
@@ -132,7 +134,7 @@ export function followLoan(input, workYears, loan = buildLoan(input)) {
 
     if (place === 'home' && !path.home) {
       const monthsLeft = loan.termMonths - k + 1;
-      payment = levelPayment(balance, input.rate, monthsLeft);
+      if (!input.keepPayment) payment = levelPayment(balance, input.rate, monthsLeft);
       const have = monthlyBudget(input, 'home', month);
       path.home = {
         month,
@@ -141,8 +143,8 @@ export function followLoan(input, workYears, loan = buildLoan(input)) {
         need: payment,
         have,
         gap: Math.max(0, payment - have),
-        // The share of home pay the payment would take, and the yearly home pay that would cover it.
-        shareNeeded: have > 0 ? (payment / have) * input.homeShare : null,
+        // First year home pay that would cover this payment at the chosen share.
+        payNeeded: have > 0 ? (payment / have) * input.homePay : null,
       };
     }
 
@@ -192,14 +194,18 @@ export function compare(input) {
   };
 }
 
-/** The biggest loan whose lender payment the chosen share of home pay covers in every month. */
+/**
+ * The size of loan whose lender payment the chosen share of home pay covers in every month.
+ * When going straight home clears the loan, that is the whole loan, even if pay would fall short after it is gone.
+ */
 export function homeCarries(input, loan = buildLoan(input)) {
   if (loan.payment <= 0) return null;
   let lowest = Infinity;
   for (let k = 1; k <= loan.termMonths; k++) {
     lowest = Math.min(lowest, monthlyBudget(input, 'home', loan.waitMonths + k));
   }
-  const part = lowest / loan.payment;
+  const covered = lowest / loan.payment;
+  const part = followLoan(input, 0, loan).clears ? Math.max(1, covered) : covered;
   return { part, amount: loan.borrowed * part, usd: loan.borrowedUsd * part };
 }
 

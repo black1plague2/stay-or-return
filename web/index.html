@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://plan.gradbuddy.io; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stay or Return</title>
   <meta name="description" content="One loan for a US master's degree, seen two ways: if you work in the US, and if you go home.">
@@ -72,11 +73,13 @@
           </div>
           <div class="distance__side distance__side--allowed">
             <p class="distance__big">1 <span>to</span> 3</p>
-            <p class="distance__text">years of US work permission after a degree. It is usually up to 12 months, and up to 24 more for some science and engineering degrees. Rules can change.
+            <p class="distance__text">years of US work permission after a degree, called OPT. It is usually up to 12 months, and up to 24 more for some science and engineering degrees. To stay longer you usually need a work visa such as H-1B, which is not certain. Rules can change: in October 2026 the US proposed <a href="#srcPermission">large new fees for OPT</a>.
               <a href="https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students" target="_blank" rel="noopener noreferrer">Read the rule at USCIS</a></p>
           </div>
         </div>
         <p class="distance__line fade needs" id="distanceLine"></p>
+        <p class="distance__basis fade needs" id="needBasis"></p>
+        <label class="keep needs"><input type="checkbox" id="keepPayment"> The lender keeps the same monthly payment after I go home</label>
 
         <div class="chart" id="chart">
           <div class="chart__plot fade" id="plot" role="img" aria-labelledby="chartAlt">
@@ -184,7 +187,7 @@
           </div>
         </div>
       </div>
-      <p class="detail__note">GradBuddy is a separate planner. Its sums use dollars and an earlier first payment, so its years can differ slightly from the ones here. It is asked only when you press a button.</p>
+      <p class="detail__note">GradBuddy is a separate planner. Its sums use dollars and an earlier first payment, so its years can differ slightly from the ones here. Your loan figures are sent only when you press one of these buttons.</p>
     </section>
 
     <!-- The student's side -->
@@ -213,7 +216,7 @@
               <div class="field__box field__box--select">
                 <select id="subject" disabled aria-describedby="subjectHint"><option value="">Pick a college first</option></select>
               </div>
-              <p class="field__hint" id="subjectHint">Only subjects this college files pay figures for are listed.</p>
+              <p class="field__hint" id="subjectHint">Only subjects with pay figures for this college are listed.</p>
             </div>
 
             <div class="lookup" id="lookup" role="status" hidden>
@@ -271,7 +274,7 @@
         <div><dt>The loan offer</dt><dd>Yours, from your lender: the rate, the years to repay, the months before the first payment and the currency.</dd></div>
         <div><dt>Pay at home</dt><dd>Yours. GradBuddy covers US colleges only and has no figure for pay in other countries.</dd></div>
         <div><dt>Exchange rate</dt><dd>Yours: the rate you type for today, and the yearly change you set on the slider. This page never predicts it. The slider starts at no change.</dd></div>
-        <div><dt>US work permission</dt><dd>US Citizenship and Immigration Services, page on Optional Practical Training for students, last updated 25 November 2024 and read on 24 December 2026. Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Rules can change, and permission is not certain for any one student.</dd></div>
+        <div><dt id="srcPermission">US work permission</dt><dd>US Citizenship and Immigration Services, page on Optional Practical Training for students, last updated 25 November 2024 and read on 24 December 2026. Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Rules can change, and permission is not certain for any one student. In October 2026 the US Department of Homeland Security <a href="https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees" target="_blank" rel="noopener noreferrer">proposed new fees</a>: $70,000 for a first OPT and $30,000 for any later one. This was a proposal when we read it on 24 December 2026. The sums here do not include it. Check what applies now.</dd></div>
       </dl>
 
       <div class="sums">
@@ -281,7 +284,7 @@
           <li>Interest before the first payment is simple interest, added once.</li>
           <li>Each month you pay the share of pay you chose, and never less than the lender asks. Paying extra is free.</li>
           <li>When your share of pay is less than the lender asks, that month is short. A path is covered only when no month is short.</li>
-          <li>When you go home, the lender spreads what is left over the months that remain.</li>
+          <li>When you go home, the lender spreads what is left over the months that remain. You can switch this off above. Ask your lender which one it does.</li>
           <li>There is no gap between the course and the job, in either country.</li>
           <li>Pay at home does not count the extra experience from years worked in the US.</li>
           <li id="sumsStart">The course starts in September.</li>
@@ -294,7 +297,7 @@
 
   <footer class="foot wrap">
     <p>Stay or Return. Made by Garv for Cosmo Hacks 2026. College figures come from the GradBuddy Plan API.</p>
-    <p>Nothing is stored and nothing is tracked. Your name is never asked for. The college and subject go to GradBuddy when you pick them, and your loan figures go only when you press an Ask GradBuddy button.</p>
+    <p>Nothing is stored and nothing is tracked. Your name is never asked for by this page. The college and subject go to GradBuddy when you pick them, and your loan figures go only when you press an Ask GradBuddy button.</p>
   </footer>
 
   <aside class="stub" id="stub" aria-label="Short summary" hidden>

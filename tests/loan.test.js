@@ -81,7 +81,7 @@ test('level payments bring the balance to nothing exactly at the end of the term
   assert.equal(r.goHome.balances.length, 181);
   near(r.goHome.totalPaid, r.loan.payment * 180, 0.1);
   assert.equal(r.goHome.shortMonths, 180);
-  assert.equal(r.goHome.home.shareNeeded, null);
+  assert.equal(r.goHome.home.payNeeded, null);
 });
 
 test('covering everything means there is no loan', () => {
@@ -167,4 +167,25 @@ test('calendar starts in September', () => {
   assert.deepEqual(calendar(2027, 5), { year: 2028, month: 1 });
   assert.deepEqual(calendar(2027, 24), { year: 2029, month: 8 });
   assert.equal(fxAt(B, 12), 94.5);
+});
+
+test('a lender who keeps the same payment never makes going home easier', () => {
+  const kept = compare({ ...B, keepPayment: true });
+  const lowered = compare(B);
+  near(kept.byWorkYears[2].home.need, kept.loan.payment);
+  assert.ok(kept.byWorkYears[2].home.need > lowered.byWorkYears[2].home.need);
+  assert.ok((kept.safeAfterYears ?? 99) >= lowered.safeAfterYears);
+  assert.ok(kept.byWorkYears.every((p) => p.balances.at(-1) === 0));
+});
+
+test('home pay needed is exactly enough for the first payment', () => {
+  const { payNeeded } = compare(B).goHome.home;
+  assert.equal(compare({ ...B, homePay: payNeeded + 1 }).goHome.clears, true);
+  assert.equal(compare({ ...B, homePay: payNeeded - 100 }).goHome.clears, false);
+});
+
+test('when home pay clears the loan early, it covers the whole loan', () => {
+  const r = compare({ ...B, loanCurrency: 'usd', fxRise: 0.06, homePay: 9000000, homeRise: 0 });
+  assert.equal(r.goHome.clears, true);
+  assert.ok(r.homeCarries.part >= 1);
 });

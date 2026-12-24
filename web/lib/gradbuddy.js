@@ -18,6 +18,17 @@ export class PlanError extends Error {
   }
 }
 
+/** A signal that stops when either one does. Browsers from before 2024 have no AbortSignal.any. */
+function either(a, b) {
+  if (AbortSignal.any) return AbortSignal.any([a, b]);
+  const both = new AbortController();
+  for (const s of [a, b]) {
+    if (s.aborted) both.abort(s.reason);
+    else s.addEventListener('abort', () => both.abort(s.reason), { once: true });
+  }
+  return both.signal;
+}
+
 async function call(path, { body, signal, fetcher = fetch } = {}) {
   const limit = AbortSignal.timeout(TIMEOUT_MS);
   let res;
@@ -25,7 +36,7 @@ async function call(path, { body, signal, fetcher = fetch } = {}) {
   try {
     res = await fetcher(API + path, {
       ...(body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
-      signal: signal ? AbortSignal.any([signal, limit]) : limit,
+      signal: signal ? either(signal, limit) : limit,
     });
     data = await res.json().catch(() => null);
   } catch (error) {

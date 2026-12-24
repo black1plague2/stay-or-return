@@ -65,7 +65,7 @@ const FAILS = {
   slow: ['GradBuddy took too long to answer.', 'Nothing is wrong with your figures. Try again in a moment.'],
   busy: ['GradBuddy is busy right now.', 'Too many questions reached it at once. Wait a little, then try again.'],
   down: ['GradBuddy is not answering right now.', 'The fault is on its side, not yours.'],
-  refused: ['GradBuddy did not accept this question.', 'It may not hold this subject at this college.'],
+  refused: ['GradBuddy did not accept this question.', 'It may not know this college or subject.'],
   noanswer: ['GradBuddy has no cost or pay figure for this.', 'It answered, but without the figures this page needs.'],
 };
 
@@ -86,6 +86,7 @@ const state = {
   homeShare: 0.4,
   fxRise: 0,
   work: 1,
+  keepPayment: false,
   problems: {},
   good: null, // the last complete result
   lookup: null, // what the college lookup has to say
@@ -184,7 +185,7 @@ function paintCurrency() {
 // Reading and checking what was typed
 
 function readInput() {
-  const input = { loanCurrency: state.loanCurrency, usShare: state.usShare, homeShare: state.homeShare, fxRise: state.fxRise };
+  const input = { loanCurrency: state.loanCurrency, usShare: state.usShare, homeShare: state.homeShare, fxRise: state.fxRise, keepPayment: state.keepPayment };
   const typos = {};
   for (const f of FIELDS) {
     const text = state.text[f.name] ?? '';
@@ -202,7 +203,7 @@ function why(name, reason) {
   const f = FIELD[name];
   const limit = LIMITS[name];
   const show = (n) => (f.pct ? `${plain.format(n * 100)}%` : plain.format(n));
-  if (reason === 'text') return 'Use digits only, for example 11.5.';
+  if (reason === 'text') return 'Use digits, with a point for decimals, for example 11.5.';
   if (reason === 'whole') return 'Use a whole number, with no decimal point.';
   if (reason === 'low') return name === 'fxToday' ? 'This must be more than zero.' : `This cannot be less than ${show(limit.min)}.`;
   if (reason === 'high') return `This is more than the page can work with. The most is ${show(limit.max)}.`;
@@ -377,6 +378,7 @@ function paintEmpty() {
   $('needBig').textContent = '?';
   $('needText').textContent = 'years of US work before home pay covers every payment. This appears once your figures are complete.';
   $('distanceLine').textContent = '';
+  $('needBasis').textContent = '';
   $('needLine').setAttribute('d', '');
   $('haveLine').setAttribute('d', '');
   $('cols').hidden = true;
@@ -443,7 +445,7 @@ function paintResult(g) {
     }
     const gap = path.firstShort;
     return [
-      `Short by ${L(gap.gap)} a month`,
+      `Short by ${L(gap.gap)} a month${path.shortMonths > 1 ? ' at first' : ''}`,
       `${pct} of ${payName} is less than the lender asks in ${path.shortMonths} of ${loan.termMonths} months.`,
       `Short ${Ls(gap.gap)} a month`,
     ];
@@ -476,14 +478,17 @@ function paintResult(g) {
   const homeRows = rowsFor(goHome, takeHome, 'home pay', homePct);
   const carries = out.homeCarries;
   if (!noLoan && goHome.home) {
+    if (goHome.home.gap > 0 && goHome.home.payNeeded) {
+      homeRows.splice(2, 0, ['Home pay needed to cover it', `${money(goHome.home.payNeeded, cur)} a year`, `First year pay, with ${homePct} of it going to the loan. You typed ${money(input.homePay, cur)}.`]);
+    }
     homeRows.splice(2, 0, ['Gap each month at first', goHome.home.gap > 0 ? L(goHome.home.gap) : 'None',
       `${L(goHome.home.have)} from home pay against ${L(goHome.home.need)} asked.`]);
   }
   if (!noLoan && carries) {
     const inOther = homeLoan ? shortMoney(carries.usd) : Os(carries.amount);
     homeRows.push(carries.part >= 1
-      ? ['Home pay alone can carry', 'This whole loan', "Your share of home pay covers the lender's payment in every month."]
-      : ['Home pay alone can carry', Ls(carries.amount), `About ${inOther}, which is ${percent(carries.part, 0)} of the ${Ls(loan.borrowed)} borrowed. It is the biggest loan your share of home pay covers in every month.`]);
+      ? ['Home pay alone can cover', 'This whole loan', 'Your share of home pay covers every payment.']
+      : ['Home pay alone can cover', Ls(carries.amount), `About ${inOther}, which is ${percent(carries.part, 0)} of the ${Ls(loan.borrowed)} borrowed. With a loan of this size, your share of home pay covers the lender's payment in every month.`]);
   }
   ledger($('stayLedger'), stayRows);
   ledger($('returnLedger'), homeRows);
@@ -495,7 +500,7 @@ function paintResult(g) {
   let line;
   if (noLoan) {
     big = '0';
-    needText = 'years of US work needed. There is no loan to carry.';
+    needText = 'years of US work needed. There is no loan.';
     line = 'With no loan, US work permission does not change the answer.';
   } else if (safe === 0) {
     big = '0';
@@ -511,14 +516,18 @@ function paintResult(g) {
       : `That is more than the ${USUAL_YEARS} to ${MOST_YEARS} years of US work permission usually given after a degree.`;
   } else {
     big = String(safe);
-    needText = `${safe === 1 ? 'year' : 'years'} of US work before your share of home pay covers every payment.`;
+    needText = byWorkYears[safe].home
+      ? `${safe === 1 ? 'year' : 'years'} of US work before your share of home pay covers every payment.`
+      : `${safe === 1 ? 'year' : 'years'} of US work, enough to repay the whole loan before going home.`;
     if (safe <= USUAL_YEARS) line = 'That fits inside the 12 months of US work permission usually given after a degree.';
     else if (safe <= MOST_YEARS) line = 'That is more than the usual 12 months. It fits only where the 24 more months for some science and engineering degrees apply.';
     else line = `That is ${count(safe - MOST_YEARS, 'year')} more than the longest US work permission usually given after a degree.`;
   }
   $('needBig').textContent = big;
   $('needText').textContent = needText;
+  if (safe !== null && byWorkYears.slice(safe).some((p) => !p.clears)) line += ' With these figures a longer stay can leave a gap again. Move the slider to see it.';
   $('distanceLine').textContent = line;
+  $('needBasis').textContent = noLoan ? '' : `Counted with ${usPct} of US pay, ${homePct} of home pay, and a lender who ${input.keepPayment ? 'keeps the same payment' : 'lowers the payment to fit what is left'} when you go home.`;
 
   // Chart
   const points = byWorkYears.map((p) => (p.home ? { need: p.home.need, have: p.home.have } : null));
@@ -542,7 +551,7 @@ function paintResult(g) {
   $('needLine').setAttribute('d', noLoan ? '' : d.need.trim());
   $('haveLine').setAttribute('d', noLoan ? '' : d.have.trim());
   $('chartEmpty').hidden = !noLoan;
-  $('chartEmpty').textContent = noLoan ? 'There is no loan, so there is nothing to carry home.' : '';
+  $('chartEmpty').textContent = noLoan ? 'There is no loan, so there is nothing to show.' : '';
 
   const safeMark = $('safeMark');
   safeMark.hidden = noLoan || safe === null;
@@ -588,14 +597,14 @@ function paintResult(g) {
     const h = path.home;
     label = n === 0
       ? `Go home straight after the degree, with the first payment in ${when(h.month)}`
-      : `Work ${count(n, 'year')} in the US, then go home in ${when(h.month)}`;
+      : `Work ${count(n, 'year')} in the US, then go home in ${when((input.years + n) * 12 + 1)}`;
     cells.push(
-      ['Left to repay on landing', Ls(h.balance), `About ${Os(h.balance, h.month)} at your rate.`],
-      ['The lender then asks', `${L(h.need)} a month`, `Spread over the ${count(h.monthsLeft, 'month')} that remain.`],
+      ['Left to repay by then', Ls(h.balance), `About ${Os(h.balance, h.month)} at your rate.`],
+      ['The lender then asks', `${L(h.need)} a month`, input.keepPayment ? 'The same payment as before.' : `Spread over the ${count(h.monthsLeft, 'month')} that remain.`],
       [`${homePct} of home pay gives`, `${L(h.have)} a month`, h.gap > 0 ? `Short by ${L(h.gap)} a month.` : 'Enough for the payment.'],
     );
     if (path.clears) result = 'No month is short on this path. Pay covers every payment, in the US and at home.';
-    else if (h.gap > 0) result = `On landing the payment is ${L(h.gap)} a month more than your share of home pay. ${count(path.shortMonths, 'month is', 'months are')} short on this path.`;
+    else if (h.gap > 0) result = `When you go home the payment is ${L(h.gap)} a month more than your share of home pay. ${count(path.shortMonths, 'month is', 'months are')} short on this path.`;
     else result = `${count(path.shortMonths, 'month is', 'months are')} short on this path. The first is ${when(path.firstShort.month)}, while ${path.firstShort.place === 'us' ? 'in the US' : 'at home'}.`;
     foot = `Last payment ${when(path.clearedMonth)}${path.clears ? '' : ', if every gap is filled'}. Total repaid ${Ls(path.totalPaid)} (about ${Os(path.totalPaid)} at today's rate).`;
   }
@@ -603,7 +612,7 @@ function paintResult(g) {
   ledger($('readoutCells'), cells);
   $('readoutResult').textContent = result;
   $('readoutFoot').textContent = foot;
-  $('work').setAttribute('aria-valuetext', `${label}. ${result}`);
+  $('work').setAttribute('aria-valuetext', `${count(n, 'year')}. ${result}`);
   $('chartAlt').textContent = `Chart. For each number of US work years from 0 to ${MAX_WORK_YEARS} it shows what the lender asks each month after going home, and your share of home pay. ${big} ${needText}`;
 
   $('sumsStart').textContent = `The course starts in September ${g.startYear}.`;
@@ -620,6 +629,7 @@ function paintResult(g) {
 function paintSliders(g) {
   $('usShare').value = Math.round(state.usShare * 100);
   $('homeShare').value = Math.round(state.homeShare * 100);
+  $('keepPayment').checked = state.keepPayment;
   $('fxRise').value = state.fxRise * 100;
   $('work').value = state.work;
   $('usShareOut').textContent = percent(state.usShare, 0);
@@ -766,7 +776,7 @@ async function loadSubjects() {
   if (cached) return gotSubjects(cached);
   const controller = begin();
   fillSubjects('Looking up the subjects');
-  setLookup({ busy: true, text: `Asking GradBuddy which subjects ${college.name} files.`, more: 'This often takes 1 to 3 seconds.' });
+  setLookup({ busy: true, text: `Asking GradBuddy which subjects ${college.name} has pay figures for.`, more: 'This often takes 1 to 3 seconds.' });
   update();
   try {
     const list = await subjectsAt(college.id, { signal: controller.signal });
@@ -787,10 +797,10 @@ async function loadSubjects() {
 function gotSubjects(list) {
   state.subjects = list;
   if (list.length === 0) {
-    fillSubjects('No subject filed here');
-    setLookup({ text: `GradBuddy has no master's subject with pay figures filed at ${state.college.name}.`, more: 'Pick another college, or type the cost and US pay yourself.', manual: true });
+    fillSubjects('No subject with pay figures');
+    setLookup({ text: `GradBuddy has no pay figures for any master's subject at ${state.college.name}.`, more: 'Pick another college, or type the cost and US pay yourself.', manual: true });
   } else {
-    fillSubjects(`Pick a subject (${list.length} filed)`, list);
+    fillSubjects(`Pick a subject (${list.length} listed)`, list);
     setLookup(null);
   }
   update();
@@ -807,6 +817,8 @@ function pickSubject(code) {
   }
   state.subject = state.subjects.find((s) => s.code === code) ?? null;
   if (!state.subject) {
+    state.facts = null;
+    for (const f of FIELDS) if (f.college && !state.own.has(f.name)) setText(f.name, '');
     setLookup(null);
     return update();
   }
@@ -985,7 +997,10 @@ function setUpCollegeSearch() {
   };
   const note = (text) => {
     options = [];
-    list.replaceChildren(el('li', 'is-none', text));
+    const item = el('li', 'is-none', text);
+    item.setAttribute('role', 'presentation');
+    list.replaceChildren(item);
+    announce(text);
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');
   };
@@ -1021,7 +1036,12 @@ function setUpCollegeSearch() {
       item.addEventListener('click', () => choose(c));
       return item;
     }));
-    if (all.length > options.length) list.append(el('li', 'is-none', `${all.length - options.length} more. Keep typing to narrow the list.`));
+    if (all.length > options.length) {
+      const more = el('li', 'is-none', `${all.length - options.length} more. Keep typing to narrow the list.`);
+      more.setAttribute('role', 'presentation');
+      list.append(more);
+    }
+    announce(`${count(all.length, 'college matches', 'colleges match')}. Use the up and down arrows to choose.`);
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     mark(-1);
@@ -1055,6 +1075,7 @@ function resetCommon() {
   state.loanCurrency = 'home';
   state.usShare = 0.2;
   state.fxRise = 0;
+  state.keepPayment = false;
   state.work = 1;
   state.good = null;
   state.opinion = { us: null, home: null };
@@ -1129,6 +1150,7 @@ function wire() {
   $('homeShare').addEventListener('input', (event) => { state.homeShare = Number(event.target.value) / 100; update(); });
   $('fxRise').addEventListener('input', (event) => { state.fxRise = Number(event.target.value) / 100; update(); });
   $('work').addEventListener('input', (event) => { state.work = Number(event.target.value); update(); });
+  $('keepPayment').addEventListener('change', (event) => { state.keepPayment = event.target.checked; update(); });
   $('plot').addEventListener('click', (event) => {
     const box = $('plot').getBoundingClientRect();
     state.work = Math.max(0, Math.min(MAX_WORK_YEARS, Math.round(((event.clientX - box.left) / box.width) * MAX_WORK_YEARS)));
