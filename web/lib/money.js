@@ -20,9 +20,10 @@ export function money(value, code = 'USD') {
   return format(value, code, { maximumFractionDigits: 0 });
 }
 
-/** Money made short for headlines: ₹1.05Cr, $117K. */
+/** Money made short for headlines: ₹81.8 lakh, ₹1.05 crore, $117K. */
 export function shortMoney(value, code = 'USD') {
-  return format(value, code, { notation: 'compact', maximumSignificantDigits: 3 });
+  return format(value, code, { notation: 'compact', maximumSignificantDigits: 3 })
+    .replace(/LCr$/, ' lakh crore').replace(/Cr$/, ' crore').replace(/(\d)L$/, '$1 lakh');
 }
 
 function format(value, code, options) {

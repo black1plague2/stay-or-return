@@ -30,8 +30,11 @@
   <main id="top">
     <!-- The two outcomes of one loan -->
     <section class="hero wrap" id="hero" aria-labelledby="title">
-      <p class="eyebrow">One loan for a US master's degree, seen two ways</p>
-      <p class="lede fade" id="lede"></p>
+      <p class="question">Can you repay a loan for a US master's degree if you stay? And if you go home?</p>
+      <div class="intro">
+        <p class="lede fade" id="lede"></p>
+        <p class="change"><a href="#figures">Change the figures</a></p>
+      </div>
 
       <div class="notice" id="notice" role="status" hidden>
         <p id="noticeText"></p>
@@ -64,7 +67,7 @@
     <!-- The distance: years needed against years usually allowed -->
     <section class="bridge" id="bridge" aria-labelledby="bridgeTitle">
       <div class="wrap">
-        <h2 class="bridge__title" id="bridgeTitle"><em>Or</em> work in the US first, then go home</h2>
+        <h2 class="bridge__title" id="bridgeTitle"><em>Or</em> <span id="bridgeText">work in the US first, then go home</span></h2>
 
         <div class="distance">
           <div class="distance__side fade">
@@ -95,6 +98,8 @@
                 <path id="haveLine" class="line line--have" d=""/>
               </svg>
               <div class="chart__cols" id="cols"></div>
+              <span class="chart__end" id="endNeed" hidden></span>
+              <span class="chart__end chart__end--have" id="endHave" hidden></span>
               <div class="chart__tip" id="tip">
                 <span class="tip__need" id="tipNeed"></span>
                 <span class="tip__have" id="tipHave"></span>
@@ -105,9 +110,9 @@
           <p class="sr" id="chartAlt"></p>
 
           <div class="work">
-            <input type="range" id="work" min="0" max="10" step="1" value="1" aria-labelledby="workLabel">
+            <input type="range" id="work" min="0" max="10" step="1" value="1" aria-label="Years of US work after the degree">
             <ol class="axis" id="axis" aria-hidden="true"></ol>
-            <p class="axis__name" aria-hidden="true">years of US work after the degree</p>
+            <p class="axis__name" aria-hidden="true">years of US work after the degree. Drag the dot to try other years</p>
           </div>
 
           <ul class="legend needs" aria-hidden="true">
@@ -283,7 +288,7 @@
         <ul>
           <li>Each year's cost, less what you already have, is borrowed at the start of that year. A loan in home money uses the exchange rate of that year.</li>
           <li>Interest before the first payment is simple interest, added once.</li>
-          <li>Each month you pay the share of pay you chose, and never less than the lender asks. Paying extra is free.</li>
+          <li>Each month you pay the share of pay you chose, and never less than the lender asks. We assume paying extra costs nothing. Ask your lender.</li>
           <li>When your share of pay is less than the lender asks, that month is short. A path is covered only when no month is short.</li>
           <li>When you go home, the lender spreads what is left over the months that remain. You can switch this off above. Ask your lender which one it does.</li>
           <li>There is no gap between the course and the job, in either country.</li>
