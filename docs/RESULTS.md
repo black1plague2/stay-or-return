@@ -29,8 +29,9 @@ The four years belong to this student, not to everyone:
 | The same, but the loan is in dollars | still 4 years, and going straight home is now short in all 180 months |
 
 ## GradBuddy's own answer, asked live on 23 Dec 2026
-- Staying: "Debt-free by 2034." GradBuddy counts the first payment earlier, so its year is slightly sooner.
-- Going home: "Paying this back would take more than your budget."
+- Staying. The loan was paid off by 2034. GradBuddy counts the first payment earlier, so its year is slightly sooner.
+- Going home. The payments were more than the budget.
+- These notes record the live check. The saved answers in the project are from the earlier ten college check.
 
 ## US work permission
 Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Source: [USCIS](https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students), read on 24 Dec 2026. Read it again before recording. The name of this permission is OPT.
@@ -44,7 +45,8 @@ Usually up to 12 months after a degree, and up to 24 more for some science and e
 - None of the three says it works out the years of US work needed, for a chosen college and subject. IMFS has a calculator too, which we did not open.
 
 ## Checks
-- 35 tests: 33 pass, 2 are skipped because GradBuddy found no plan for those two colleges.
+- 38 tests in one offline process. 36 pass. Two are skipped because the saved GradBuddy answers have no plan for those colleges.
+- The family sheet uses the same figures as the page. Checked the example, a dollar loan, no loan, no answer within ten years and zero years.
 - Two cases worked out by a separate route match to the cent.
 - The loan sums agree with GradBuddy's saved answers for the eight colleges where it found a plan.
 - Kill test: 8 of 10 college and subject pairs had pay figures for that college.

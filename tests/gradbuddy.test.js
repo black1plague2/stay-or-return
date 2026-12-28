@@ -80,6 +80,21 @@ test('numbers read and write the way people type them', () => {
   assert.equal(money(1048500, 'INR'), '₹10,48,500');
   assert.equal(money(124744.6), '$124,745');
   assert.equal(shortMoney(117109), '$117K');
+  assert.equal(shortMoney(1e12, 'INR'), '₹1 lakh crore');
   assert.equal(percent(0.115), '11.5%');
   assert.equal(money(NaN), 'not known');
+});
+
+test('college lookup can run without the newer AbortSignal methods', async (t) => {
+  const { any, timeout } = AbortSignal;
+  t.after(() => Object.assign(AbortSignal, { any, timeout }));
+  Object.assign(AbortSignal, { any: undefined, timeout: undefined });
+  const stop = new AbortController();
+  const answer = await collegeFacts(where, { signal: stop.signal, fetcher: reply(200, saved('03-asu-ee')) });
+  assert.equal(answer.yearCost, 54534);
+  stop.abort();
+  await assert.rejects(collegeFacts(where, {
+    signal: stop.signal,
+    fetcher: async (_, options) => options.signal.throwIfAborted(),
+  }), { name: 'AbortError' });
 });

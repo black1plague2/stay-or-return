@@ -2,7 +2,7 @@
 
 **See one student loan two ways before you sign it: if you get a job in the US, and if you go home.**
 
-Many students borrow from a bank at home to pay for a master's degree in the US. Many loan calculators stop at the monthly payment. Some sites do warn about repaying from home pay. We found none that works it out for the college and subject a student has chosen.
+Many students borrow from a bank at home to pay for a master's degree in the US. Some tools look at repaying from home pay. Stay or Return uses the cost and pay figures for the college and subject a student picks.
 
 Stay or Return puts both outcomes side by side. It also answers the question in between: **how many years of US work would it take before home pay can cover the rest?**
 
@@ -34,6 +34,10 @@ flowchart LR
 2. Pick from 2,040 US colleges. Only subjects with pay figures for that college are listed.
 3. Type the lender's offer, the pay you expect at home and today's exchange rate.
 4. Move the slider to see what is left of the loan after each year of US work.
+
+## A sheet for your family
+
+Once your figures are complete, choose **Make a sheet for my family**. Read it in English or Hindi, or print it on A4 or save it as a PDF. It uses the same loan figures and adds four questions to talk through before signing. Opening the sheet sends and stores nothing.
 
 ## What is different
 

@@ -30,7 +30,9 @@ function either(a, b) {
 }
 
 async function call(path, { body, signal, fetcher = fetch } = {}) {
-  const limit = AbortSignal.timeout(TIMEOUT_MS);
+  const timer = new AbortController();
+  const limit = timer.signal;
+  const timeout = setTimeout(() => timer.abort(), TIMEOUT_MS);
   let res;
   let data;
   try {
@@ -42,6 +44,8 @@ async function call(path, { body, signal, fetcher = fetch } = {}) {
   } catch (error) {
     if (signal?.aborted) throw error; // the page moved on; nothing to show
     throw new PlanError(limit.aborted ? 'slow' : 'offline', String(error?.message ?? ''));
+  } finally {
+    clearTimeout(timeout);
   }
   if (res.ok && data) return data;
   const wait = Number(res.headers?.get?.('retry-after')) || data?.retry_after || null;
