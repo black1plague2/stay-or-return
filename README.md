@@ -73,7 +73,7 @@ Run the tests with `npm test`. They use no network.
 - Two cases were worked out by a separate route and match to the cent: [the hand check](docs/HAND_CHECK.md).
 - The loan sums agree with GradBuddy's own answers for eight colleges.
 - The idea had to pass a test, with its rule written first: [the kill test](docs/KILL_TEST.md).
-- What the sums assume is written on the page and in [the plan](PLAN.md).
+- What the sums assume is written on the page.
 
 ## Privacy
 
