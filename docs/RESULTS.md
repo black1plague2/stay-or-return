@@ -36,7 +36,7 @@ The four years belong to this student, not to everyone:
 ## US work permission
 Usually up to 12 months after a degree, and up to 24 more for some science and engineering degrees. Source: [USCIS](https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students), read on 24 Dec 2026. Read it again before recording. The name of this permission is OPT.
 
-**A proposal to watch:** on 8 Oct 2026 the US Department of Homeland Security [proposed fees](https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees) of $70,000 for a first OPT and $30,000 for any later one. Comments closed on 9 Nov 2026. It was still listed as a proposal on 24 Dec 2026. Our sums do not include it.
+**A proposal to watch:** on 8 Oct 2026 the US Department of Homeland Security [proposed fees](https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees) of $70,000 for a first OPT and $30,000 for any later one, charged to the college, which may pass it on. Comments closed on 9 Nov 2026. It was still listed as a proposal on 24 Dec 2026. Our sums do not include it.
 
 ## Other tools, opened on 24 Dec 2026
 - [Credit Compass](https://creditcompass-black.vercel.app/blog/us-ms-still-worth-it-roi-2026): an article with one example of going back to India. Its calculator, as described on its page, sets a payment against income.

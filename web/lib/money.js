@@ -45,6 +45,7 @@ export function percent(part, digits = 1) {
  */
 export function readNumber(text) {
   if (/,\s*\d{1,2}\s*%?\s*$/.test(String(text ?? ''))) return null;
+  if (/^\D*0\s*,/.test(String(text ?? ''))) return null; // "0,925" is a decimal comma too
   const clean = String(text ?? '').replace(/[\s,_%]/g, '').replace(/^[^\d.+-]+/, '');
   return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(clean) ? Number(clean) : null;
 }

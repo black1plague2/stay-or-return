@@ -76,7 +76,7 @@ test('numbers read and write the way people type them', () => {
   assert.equal(readNumber(' ₹12,00,000 '), 1200000);
   assert.equal(readNumber('11.5 %'), 11.5);
   assert.equal(readNumber('-3'), -3);
-  for (const odd of ['0,92', '1.234,56', '12,5 %', '', 'abc', '1.2.3', '12k', null, '1e9']) assert.equal(readNumber(odd), null);
+  for (const odd of ['0,92', '0,925', '₹ 0,1155', '1.234,56', '12,5 %', '', 'abc', '1.2.3', '12k', null, '1e9']) assert.equal(readNumber(odd), null);
   assert.equal(money(1048500, 'INR'), '₹10,48,500');
   assert.equal(money(124744.6), '$124,745');
   assert.equal(shortMoney(117109), '$117K');

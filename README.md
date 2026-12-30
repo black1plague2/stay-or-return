@@ -81,10 +81,10 @@ There are no accounts, and nothing is stored or tracked. The page never asks for
 
 ## How AI was used
 
-Garv chose the idea from a researched list and decides what is built and sent. Claude, an AI assistant by Anthropic, did the research and wrote the code, the tests, the page design and the first draft of the words. The app itself uses no AI: every answer is plain arithmetic you can check.
+Garv chose the idea from a researched list and decides what is built and sent. Claude and Codex, two AI assistants, did the research and wrote the code, the tests, the page design and the first draft of the words. The film's voice and music are AI generated. The app itself uses no AI: every answer is plain arithmetic you can check.
 
-## Not financial advice
+## Not advice
 
-Stay or Return shows sums. It does not tell anyone what to choose.
+Stay or Return shows sums. It is not financial, legal or immigration advice. It does not tell anyone what to choose.
 
 Made by Garv Bansal for Cosmo Hacks 2026, College/University division.
