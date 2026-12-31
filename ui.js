@@ -3,7 +3,7 @@
 
 import { compare, checkInputs, calendar, fxAt, monthlyBudget, LIMITS, MAX_WORK_YEARS } from './lib/loan.js';
 import { subjectsAt, collegeFacts, secondOpinion, PlanError } from './lib/gradbuddy.js';
-import { CURRENCIES, money, shortMoney, percent, readNumber } from './lib/money.js';
+import { CURRENCIES, money, shortMoney, borrowedEquivalent, percent, parseNumberEntry } from './lib/money.js';
 import { resultAmounts, resultSummary } from './lib/result-summary.js';
 import { wireFamilySheet } from './family-sheet.js';
 
@@ -41,7 +41,7 @@ const EXAMPLE = {
     usPay: 138844, usRise: 0.03, payFrom: 'college', dataYear: 2022, payYear: 2029, startYear: 2027,
     leftAfterLiving: 0.486, livingArea: 'Phoenix, Mesa and Chandler', notes: [],
   },
-  text: { rate: '11.5', termYears: '15', graceMonths: '6', covered: '20,000', fxToday: '90', homePay: '15,00,000', homeRise: '8' },
+  text: { rate: '11.5', termYears: '15', graceMonths: '6', covered: '20 000', fxToday: '90', homePay: '15,00,000', homeRise: '8' },
   currency: 'INR',
   homeShare: 0.4,
 };
@@ -129,13 +129,29 @@ function buildFields() {
     hint.id = `${id}-hint`;
     const err = el('p', 'field__err');
     err.id = `${id}-err`;
+    err.setAttribute('aria-live', 'polite');
     wrap.append(label, box);
     if (f.college) wrap.append(el('p', 'tag'));
-    wrap.append(hint, err);
+    const choices = el('div', 'field__choices');
+    choices.hidden = true;
+    for (const index of [0, 1]) {
+      const button = el('button', 'btn btn--line');
+      button.type = 'button';
+      button.addEventListener('click', () => {
+        const value = parseNumberEntry(input.value)?.choices?.[index];
+        if (value === undefined) return;
+        setText(f.name, unambiguousText(String(value)));
+        update();
+        input.focus({ preventScroll: true });
+      });
+      choices.append(button);
+    }
+    wrap.append(hint, err, choices);
     $(f.box).append(wrap);
     inputs[f.name] = input;
 
     input.addEventListener('input', () => {
+      if (state.text[f.name] !== input.value) markOwnPlan();
       state.text[f.name] = input.value;
       if (f.college) state.own.add(f.name);
       update();
@@ -146,6 +162,8 @@ function buildFields() {
   currency.append(new Option('Choose your currency', ''));
   for (const c of CURRENCIES) currency.append(new Option(`${c.code}  ${c.name}`, c.code));
   currency.addEventListener('change', () => {
+    if (state.currency === currency.value) return;
+    markOwnPlan();
     state.currency = currency.value;
     setText('fxToday', '');
     setText('homePay', '');
@@ -155,8 +173,11 @@ function buildFields() {
 
   for (const radio of document.querySelectorAll('input[name="loanCurrency"]')) {
     radio.addEventListener('change', () => {
-      if (radio.checked) state.loanCurrency = radio.value;
-      update();
+      if (radio.checked && state.loanCurrency !== radio.value) {
+        markOwnPlan();
+        state.loanCurrency = radio.value;
+        update();
+      }
     });
   }
 
@@ -190,22 +211,27 @@ function paintCurrency() {
 function readInput() {
   const input = { loanCurrency: state.loanCurrency, usShare: state.usShare, homeShare: state.homeShare, fxRise: state.fxRise, keepPayment: state.keepPayment };
   const typos = {};
+  const ambiguities = {};
   for (const f of FIELDS) {
     const text = state.text[f.name] ?? '';
-    const value = readNumber(text);
-    if (value === null) {
-      if (text.trim()) typos[f.name] = 'text';
-    } else {
-      input[f.name] = f.pct ? value / 100 : value;
+    const entry = parseNumberEntry(text);
+    if (entry?.choices) {
+      typos[f.name] = 'ambiguous';
+      ambiguities[f.name] = entry.choices;
+    } else if (entry) {
+      input[f.name] = f.pct ? entry.value / 100 : entry.value;
+    } else if (text.trim()) {
+      typos[f.name] = 'text';
     }
   }
-  return { input, typos };
+  return { input, typos, ambiguities };
 }
 
-function why(name, reason) {
+function why(name, reason, amounts) {
   const f = FIELD[name];
   const limit = LIMITS[name];
   const show = (n) => (f.pct ? `${plain.format(n * 100)}%` : plain.format(n));
+  if (amounts) return `Did you mean ${plain.format(amounts[0])} or ${plain.format(amounts[1])}? Choose the amount below.`;
   if (reason === 'text') return 'Use digits, with a point for decimals, for example 11.5.';
   if (reason === 'whole') return 'Use a whole number, with no decimal point.';
   if (reason === 'low') return name === 'fxToday' ? 'This must be more than zero.' : `This cannot be less than ${show(limit.min)}.`;
@@ -219,7 +245,7 @@ function nextSeptember() {
 }
 
 function update() {
-  const { input, typos } = readInput();
+  const { input, typos, ambiguities } = readInput();
   const problems = { ...checkInputs(input), ...typos };
   if (!state.currency) problems.currency = 'missing';
   state.problems = problems;
@@ -234,7 +260,7 @@ function update() {
       if (!state.workMoved) state.work = out.safeAfterYears ?? MOST_YEARS;
     }
   }
-  paintFields(problems);
+  paintFields(problems, ambiguities);
   document.body.classList.toggle('is-empty', !state.good);
   document.body.classList.toggle('is-stale', Boolean(state.good) && !ok);
   $('makeFamilySheet').disabled = !ok || !state.good;
@@ -250,10 +276,15 @@ function update() {
 // ---------------------------------------------------------------------------------------------
 // Form paint: errors, source tags, hints
 
+function unambiguousText(text) {
+  return parseNumberEntry(text)?.choices ? `${text}0` : text;
+}
+
 function factText(name) {
   const value = state.facts?.[name];
   if (typeof value !== 'number') return '';
-  return FIELD[name].pct ? plain.format(Number((value * 100).toFixed(4))) : plain.format(value);
+  const number = FIELD[name].pct ? Number((value * 100).toFixed(4)) : value;
+  return unambiguousText(plain.format(number).replaceAll(',', ' '));
 }
 
 const PAY_FROM = {
@@ -270,14 +301,25 @@ function tagText(name) {
   return 'GradBuddy, its yearly rise';
 }
 
-function paintFields(problems) {
+function paintFields(problems, ambiguities) {
   for (const f of FIELDS) {
     const wrap = inputs[f.name].closest('.field');
     const reason = problems[f.name];
     const text = (state.text[f.name] ?? '').trim();
     const bad = Boolean(reason) && (text !== '' || reason !== 'missing');
     wrap.classList.toggle('is-bad', bad);
-    wrap.querySelector('.field__err').textContent = bad ? why(f.name, reason) : '';
+    const amounts = ambiguities[f.name];
+    const error = wrap.querySelector('.field__err');
+    const message = bad ? why(f.name, reason, amounts) : '';
+    if (error.textContent !== message) error.textContent = message;
+    const choices = wrap.querySelector('.field__choices');
+    choices.hidden = !amounts;
+    if (amounts) {
+      for (const [index, button] of [...choices.children].entries()) {
+        button.textContent = `Use ${plain.format(amounts[index])}`;
+        button.setAttribute('aria-label', `Use ${plain.format(amounts[index])} for ${f.label}`);
+      }
+    }
     if (bad) inputs[f.name].setAttribute('aria-invalid', 'true');
     else inputs[f.name].removeAttribute('aria-invalid');
 
@@ -328,7 +370,7 @@ let noticeSignature = '';
 function paintNotice(ok, problems) {
   const notice = $('notice');
   const busy = state.lookup?.busy;
-  const signature = JSON.stringify([ok, Boolean(busy), Boolean(state.good), Object.keys(problems)]);
+  const signature = JSON.stringify([ok, Boolean(busy), Boolean(state.good), state.mode, state.good?.example, Object.keys(problems)]);
   if (signature === noticeSignature) return;
   noticeSignature = signature;
   const status = $('noticeAnnounce');
@@ -350,7 +392,9 @@ function paintNotice(ok, problems) {
     return;
   }
   $('noticeText').textContent = state.good
-    ? 'These results are from your last complete figures. To bring them up to date, check:'
+    ? state.good.example && state.mode === 'own'
+      ? 'These results still show the example. To see your plan, check these figures.'
+      : 'These results are from your last complete figures. To bring them up to date, check:'
     : 'Nothing is worked out yet. Still needed:';
   const names = Object.keys(problems);
   const collegeNames = FIELDS.filter((f) => f.college).map((f) => f.name);
@@ -456,7 +500,7 @@ function paintResult(g) {
     : 'Your own cost and pay figures. ';
   $('lede').textContent = noLoan
     ? `${who}The whole cost of ${shortMoney(loan.totalCostUsd)} is covered by what you already have.`
-    : `${who}A loan of ${amounts.borrowed} (about ${homeLoan ? shortMoney(loan.borrowedUsd) : Os(loan.borrowed)}) at ${percent(input.rate, 2)} over ${count(input.termYears, 'year')}. First payment ${monthText(summary.firstPayment)}.`;
+    : `${who}A loan of ${amounts.borrowed} (about ${borrowedEquivalent(loan, cur, input.fxToday)}) at ${percent(input.rate, 2)} over ${count(input.termYears, 'year')}. First payment ${monthText(summary.firstPayment)}.`;
 
   // The two verdicts
   const verdict = (path, gap, payName, pct) => {
@@ -808,6 +852,7 @@ function fillSubjects(placeholder, list = [], chosen = '') {
 }
 
 function pickCollege(college) {
+  markOwnPlan();
   cancelFlight(); // an older answer must never land under the new college, even when this one is already known
   state.college = college;
   state.subject = null;
@@ -855,6 +900,7 @@ function gotSubjects(list) {
 }
 
 function pickSubject(code) {
+  markOwnPlan();
   cancelFlight();
   if (code === 'load') {
     subjectCache.delete(state.college.id);
@@ -1170,9 +1216,22 @@ function loadExample() {
   update();
 }
 
+function paintOwnMode(intro) {
+  state.mode = 'own';
+  $('flagText').textContent = 'Your own figures';
+  $('startOwn').hidden = true;
+  $('backExample').hidden = false;
+  $('figuresIntro').textContent = intro;
+}
+
+function markOwnPlan() {
+  if (state.mode === 'example') {
+    paintOwnMode('Your plan started with the example figures. Replace them with your lender’s offer and the pay and exchange rate you expect.');
+  }
+}
+
 function startOwn() {
   resetCommon();
-  state.mode = 'own';
   state.college = null;
   state.subject = null;
   state.subjects = [];
@@ -1183,10 +1242,7 @@ function startOwn() {
   $('college').value = '';
   $('currency').value = '';
   fillSubjects('Pick a college first');
-  $('flagText').textContent = 'Your own figures';
-  $('startOwn').hidden = true;
-  $('backExample').hidden = false;
-  $('figuresIntro').textContent = 'Take these from your lender\'s offer and your own plans. Your name is never asked for, and nothing is stored.';
+  paintOwnMode('Take these from your lender’s offer and your own plans. Your name is never asked for, and nothing is stored.');
   paintCurrency();
   update();
   focusField('college');
@@ -1201,23 +1257,31 @@ function wire() {
   $('startOwn').addEventListener('click', startOwn);
   $('backExample').addEventListener('click', () => {
     loadExample();
+    $('title').focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   });
-  $('theme').addEventListener('click', () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
+  const theme = $('theme');
+  const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : deviceTheme.matches;
+  const reportTheme = () => theme.setAttribute('aria-pressed', String(isDark()));
+  reportTheme();
+  deviceTheme.addEventListener?.('change', reportTheme);
+  theme.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    reportTheme();
   });
   $('subject').addEventListener('change', (event) => pickSubject(event.target.value));
   $('lookupManual').addEventListener('click', () => focusField(FIELDS.find((f) => f.college && !(state.text[f.name] ?? '').trim())?.name ?? 'yearCost'));
   $('form').addEventListener('submit', (event) => event.preventDefault());
 
-  $('usShare').addEventListener('input', (event) => { state.usShare = Number(event.target.value) / 100; update(); });
-  $('homeShare').addEventListener('input', (event) => { state.homeShare = Number(event.target.value) / 100; update(); });
-  $('fxRise').addEventListener('input', (event) => { state.fxRise = Number(event.target.value) / 100; update(); });
-  $('work').addEventListener('input', (event) => { state.work = Number(event.target.value); state.workMoved = true; update(); });
-  $('keepPayment').addEventListener('change', (event) => { state.keepPayment = event.target.checked; update(); });
+  $('usShare').addEventListener('input', (event) => { markOwnPlan(); state.usShare = Number(event.target.value) / 100; update(); });
+  $('homeShare').addEventListener('input', (event) => { markOwnPlan(); state.homeShare = Number(event.target.value) / 100; update(); });
+  $('fxRise').addEventListener('input', (event) => { markOwnPlan(); state.fxRise = Number(event.target.value) / 100; update(); });
+  $('work').addEventListener('input', (event) => { markOwnPlan(); state.work = Number(event.target.value); state.workMoved = true; update(); });
+  $('keepPayment').addEventListener('change', (event) => { markOwnPlan(); state.keepPayment = event.target.checked; update(); });
   $('plot').addEventListener('click', (event) => {
+    markOwnPlan();
     state.workMoved = true;
     const box = $('plot').getBoundingClientRect();
     state.work = Math.max(0, Math.min(MAX_WORK_YEARS, Math.round(((event.clientX - box.left) / box.width) * MAX_WORK_YEARS)));
