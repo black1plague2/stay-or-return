@@ -45,7 +45,10 @@ Usually up to 12 months after a degree, and up to 24 more for some science and e
 - None of the three says it works out the years of US work needed, for a chosen college and subject. IMFS has a calculator too, which we did not open.
 
 ## Checks
-- 38 tests in one offline process. 36 pass. Two are skipped because the saved GradBuddy answers have no plan for those colleges.
+- 52 tests in one offline process. 50 pass. Two are skipped because the saved GradBuddy answers have no plan for those colleges.
+- An independent Python Decimal calculation agreed with both paper cases. It compared 18,790 figures on 2,400 made up home loans using seed 190127. The original JavaScript had 36 differences over one unit or without a finite answer. After the fix there were none at that threshold. [Every original difference](../scripts/second_check_baseline.json) · [How to rerun the check](log/A-second-check.md)
+- Hand tests cover no interest, a budget that cannot reduce the debt, zero wages, a single payment, a grace period longer than study, yen, a currency losing half its value, and work beyond the usual permission or calculator search. They also check tiny positive rates and what home pay can cover after paying ahead.
+- No person outside the project has checked these sums. Windows and actual lender statements remain unchecked.
 - The family sheet uses the same figures as the page. Checked the example, a dollar loan, no loan, no answer within ten years and zero years.
 - Two cases worked out by a separate route match to the cent.
 - The loan sums agree with GradBuddy's saved answers for the eight colleges where it found a plan.

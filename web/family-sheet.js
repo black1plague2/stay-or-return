@@ -1,6 +1,6 @@
 import { familyCopy } from './family-copy.js';
 import { MAX_WORK_YEARS } from './lib/loan.js';
-import { money, percent } from './lib/money.js';
+import { borrowedEquivalent, money, percent } from './lib/money.js';
 import { resultAmounts, resultSummary } from './lib/result-summary.js';
 
 export function familySheetText(g, lang, date) {
@@ -20,7 +20,8 @@ export function familySheetText(g, lang, date) {
   });
   const pct = (n) => number.format(n * 100);
   const pagePct = (n) => percent(n, 2).slice(0, -1);
-  const borrowed = amounts.borrowed.replace(/\b(?:lakh|crore)\b/g, (unit) => copy[unit]);
+  const localUnits = (amount) => amount.replace(/\b(?:lakh|crore)\b/g, (unit) => copy[unit]);
+  const equivalent = borrowedEquivalent(g.out.loan, cur, input.fxToday);
   const change = (n) => t(n === 0 ? 'flat' : n < 0 ? 'falls' : 'rises', { rate: pct(Math.abs(n)) });
   const verdict = (path, gap) => t(path.kind, { gap, date: path.date ? monthText(path.date) : '' });
   const gaps = (path) => path.shortMonths
@@ -43,7 +44,9 @@ export function familySheetText(g, lang, date) {
     example: g.example ? copy.example : '',
     dated: t('dated', { date: fullDate.format(date) }),
     context: [g.college?.name, g.subject?.name].filter(Boolean).join('. '),
-    borrowedLabel: t('borrowed', summary), borrowed, paymentLabel: copy.payment, payment: amounts.payment,
+    borrowedLabel: t('borrowed', summary), borrowed: localUnits(amounts.borrowed),
+    borrowedOther: noLoan ? '' : t('about', { amount: localUnits(equivalent) }),
+    paymentLabel: copy.payment, payment: amounts.payment,
     terms: noLoan ? '' : [
       t(input.termYears === 1 ? 'oneYearTerm' : 'terms', { rate: pagePct(input.rate), years: input.termYears }),
       t('first', { date: monthText(summary.firstPayment) }),

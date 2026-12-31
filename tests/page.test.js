@@ -119,6 +119,11 @@ test('the live page and family sheet show the same results in five loan states',
   const $ = (id) => document.getElementById(id);
   const dialog = $('familySheet');
   const sheet = (key) => dialog.querySelector(`[data-family="${key}"]`);
+  assert.equal($('theme').attrs['aria-pressed'], 'false');
+  $('theme').fire('click');
+  assert.equal($('theme').attrs['aria-pressed'], 'true');
+  $('theme').fire('click');
+  assert.equal($('theme').attrs['aria-pressed'], 'false');
   const field = (id, value) => {
     $(id).value = value;
     $(id).fire('input');
@@ -139,8 +144,13 @@ test('the live page and family sheet show the same results in five loan states',
     assert.equal(sheet('borrowed').textContent, expected.borrowed);
     assert.equal(sheet('payment').textContent, expected.payment);
     assert.equal(sheet('workYears').textContent, expected.work);
-    assert.equal(sheet('example').textContent, 'Example student, made up figures');
+    assert.equal(sheet('example').textContent, expected.example ? 'Example student, made up figures' : '');
+    if (expected.other) {
+      assert.equal(sheet('borrowedOther').textContent, expected.other);
+      assert.ok($('lede').textContent.includes(expected.other.replace('About ', 'about ')));
+    }
     if (expected.borrowed === '₹0') {
+      assert.equal(sheet('borrowedOther').hidden, true);
       assert.equal($('stayVerdict').textContent, 'No loan needed');
       assert.equal($('returnVerdict').textContent, 'No loan needed');
       assert.equal(sheet('terms').hidden, true);
@@ -160,7 +170,8 @@ test('the live page and family sheet show the same results in five loan states',
     assert.equal(language.lang, 'hi');
     language.fire('click');
     assert.equal(dialog.lang, 'hi');
-    assert.match(sheet('example').textContent, /[\u0900-\u097f]/);
+    if (expected.example) assert.match(sheet('example').textContent, /[\u0900-\u097f]/);
+    else assert.equal(sheet('example').hidden, true);
     assert.equal(sheet('payment').textContent, expected.payment);
     assert.equal(sheet('borrowed').textContent.replace('लाख', 'lakh').replace('करोड़', 'crore'), expected.borrowed);
     for (const node of dialog.querySelectorAll('[data-family]')) {
@@ -176,8 +187,30 @@ test('the live page and family sheet show the same results in five loan states',
     assert.equal(make.focused, true);
   };
 
-  verify('example student', { borrowed: '₹81.8 lakh', payment: '₹1,17,420', work: '4 years', big: '4' });
+  assert.equal($('flagText').textContent, 'Example student, made up figures');
+  own('homePay', '१.५०१');
+  assert.equal($('flagText').textContent, 'Your own figures');
+  assert.equal($('makeFamilySheet').disabled, true);
+  assert.match($('noticeText').textContent, /still show the example/);
+  assert.match($('f-homePay-err').textContent, /Did you mean 1.501 or 1,501/);
+  const choices = $('f-homePay').closest('.field').querySelector('.field__choices');
+  assert.equal(choices.hidden, false);
+  choices.children[0].fire('click');
+  assert.equal($('f-homePay').value, '1.5010');
+  assert.equal($('makeFamilySheet').disabled, false);
+  own('homePay', '1,500');
+  choices.children[1].fire('click');
+  assert.equal($('f-homePay').value, '1500');
+  assert.equal(choices.hidden, true);
+
+  $('backExample').fire('click');
+  assert.equal($('flagText').textContent, 'Example student, made up figures');
+  assert.equal($('f-homePay').value, '15,00,000');
+  assert.equal($('backExample').hidden, true);
+  assert.equal($('title').focused, true);
+  verify('example student', { example: true, borrowed: '₹81.8 lakh', other: 'About $90,868', payment: '₹1,17,420', work: '4 years', big: '4' });
   setLoan('usd');
+  assert.equal($('flagText').textContent, 'Your own figures');
   const dollar = compare({ years: 2, yearCost: 54534, costRise: 0.033, covered: 20000, rate: 0.115, termYears: 15, graceMonths: 6, loanCurrency: 'usd', fxToday: 90, fxRise: 0, usPay: 138844, usRise: 0.03, usShare: 0.2, homePay: 1500000, homeRise: 0.08, homeShare: 0.4 });
   verify('dollar loan', { borrowed: shortMoney(dollar.loan.borrowed), payment: money(dollar.loan.payment), work: '4 years', big: '4' });
   setLoan('home');
@@ -257,6 +290,8 @@ test('each English key has a Hindi line with the same figures to fill', () => {
   const hi = familySheetText(plan, 'hi', date);
   assert.equal(en.borrowed, '₹10 crore');
   assert.equal(hi.borrowed, '₹10 करोड़');
+  assert.equal(en.borrowedOther, 'About $100,000');
+  assert.equal(hi.borrowedOther, 'लगभग $100,000');
   assert.equal(en.example, '');
   assert.match(en.rise, /US pay falls by 5%/);
   assert.doesNotMatch(JSON.stringify(en), /undefined|null|NaN|\{\w+\}/);
@@ -266,5 +301,6 @@ test('each English key has a Hindi line with the same figures to fill', () => {
     assert.equal(typeof hi[key], 'string', key);
   }
   assert.match(html, /Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:\/\/plan\.gradbuddy\.io;/);
+  assert.match(html, /id="familyTitle"[\s\S]*data-family-language[\s\S]*data-family="print"[\s\S]*data-family="close"/);
   assert.match(read('web/style.css'), /@page family\s*\{\s*size: A4/);
 });

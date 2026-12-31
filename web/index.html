@@ -15,11 +15,11 @@
   <a class="skip" href="#figures">Go to your figures</a>
 
   <header class="bar wrap">
-    <p class="flag" id="flag"><span class="flag__dot" aria-hidden="true"></span><span id="flagText">Example student, made up figures</span></p>
+    <p class="flag" id="flag"><span class="flag__dot" aria-hidden="true"></span><span id="flagText" aria-live="polite">Example student, made up figures</span></p>
     <div class="bar__acts">
-      <button type="button" class="btn btn--ink" id="startOwn">Use your own figures</button>
+      <button type="button" class="btn btn--ink" id="startOwn">Start with blank figures</button>
       <button type="button" class="btn btn--line" id="backExample" hidden>See the example again</button>
-      <button type="button" class="btn btn--icon" id="theme" aria-label="Switch between light and dark colours">
+      <button type="button" class="btn btn--icon" id="theme" aria-label="Dark colours" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
     </div>
@@ -30,13 +30,13 @@
   <main id="top">
     <!-- The two outcomes of one loan -->
     <section class="hero wrap" id="hero" aria-labelledby="title">
-      <p class="question">Can you repay a loan for a US master's degree if you stay? And if you go home?</p>
-      <div class="intro">
-        <p class="lede fade" id="lede"></p>
-        <div class="change"><a href="#figures">Change the figures</a>
-          <button type="button" class="btn btn--line" id="makeFamilySheet" disabled>Make a sheet for my family</button>
-        </div>
-      </div>
+      <h1 class="title" id="title" tabindex="-1">
+        <span class="sr">Stay or Return</span>
+        <span class="title__stay" aria-hidden="true">Stay</span>
+        <span class="title__or" aria-hidden="true">or</span>
+        <span class="title__return" aria-hidden="true">Return</span>
+      </h1>
+      <p class="question">One student loan for a US degree. See what your pay could cover in either country.</p>
 
       <div class="notice" id="notice" hidden>
         <p id="noticeText"></p>
@@ -45,12 +45,6 @@
       </div>
 
       <div class="diptych" id="diptych">
-        <h1 class="title" id="title">
-          <span class="title__stay">Stay</span>
-          <span class="title__or">or</span>
-          <span class="title__return">Return</span>
-        </h1>
-
         <div class="head head--stay fade">
           <h2 class="head__name" id="stayName">If you work in the US</h2>
           <p class="verdict" id="stayVerdict"></p>
@@ -63,6 +57,12 @@
           <p class="verdict" id="returnVerdict"></p>
           <p class="verdict__sub" id="returnSub"></p>
           <p class="head__line" id="returnLine"></p>
+        </div>
+      </div>
+      <div class="intro">
+        <p class="lede fade" id="lede"></p>
+        <div class="change"><a href="#figures">Edit these figures</a>
+          <button type="button" class="btn btn--line" id="makeFamilySheet" disabled>Make a sheet for my family</button>
         </div>
       </div>
     </section>
@@ -271,6 +271,7 @@
             <div class="group__fields" id="ownFieldsB"></div>
           </fieldset>
         </form>
+        <p class="figures__return"><a href="#title">Review both results</a></p>
       </div>
     </section>
 
@@ -312,8 +313,8 @@
   </footer>
 
   <aside class="stub" id="stub" aria-label="Short summary" hidden>
-    <a href="#top" class="stub__in wrap fade">
-      <span class="sr">Back to the summary. </span>
+    <a href="#title" class="stub__in wrap fade">
+      <span class="stub__back">Back to results</span>
       <span class="stub__cell stub__cell--stay"><b>Stay</b><span id="stubStay"></span><span class="stub__phone" id="stubStayPhone"></span></span>
       <span class="stub__cell stub__cell--return"><b>Return</b><span id="stubReturn"></span><span class="stub__phone" id="stubReturnPhone"></span></span>
       <span class="stub__cell"><b>US work<span class="stub__wide"> needed</span></b><span id="stubNeed"></span><span class="stub__phone" id="stubNeedPhone"></span></span>
@@ -321,11 +322,6 @@
   </aside>
 
   <dialog class="family" id="familySheet" aria-labelledby="familyTitle" lang="en">
-    <div class="family__tools">
-      <button type="button" class="btn btn--line" data-family-language></button>
-      <button type="button" class="btn btn--ink" data-family="print"></button>
-      <button type="button" class="btn btn--text" data-family="close"></button>
-    </div>
     <article class="family__page">
       <header class="family__head">
         <p class="family__example" data-family="example"></p>
@@ -333,8 +329,13 @@
         <p class="family__context" lang="en" data-family="context"></p>
         <p class="family__date" data-family="dated"></p>
       </header>
+      <div class="family__tools">
+        <button type="button" class="btn btn--line" data-family-language></button>
+        <button type="button" class="btn btn--ink" data-family="print"></button>
+        <button type="button" class="btn btn--text" data-family="close"></button>
+      </div>
       <dl class="family__grid family__totals">
-        <div><dt data-family="borrowedLabel"></dt><dd data-family="borrowed"></dd></div>
+        <div><dt data-family="borrowedLabel"></dt><dd data-family="borrowed"></dd><dd class="family__equivalent" data-family="borrowedOther"></dd></div>
         <div><dt data-family="paymentLabel"></dt><dd data-family="payment"></dd></div>
       </dl>
       <p class="family__terms" data-family="terms"></p>

@@ -52,7 +52,10 @@ export function fxAt(input, month) {
 export function levelPayment(balance, yearlyRate, months) {
   if (balance <= 0) return 0;
   const r = yearlyRate / 12;
-  return r === 0 ? balance / months : (balance * r) / (1 - (1 + r) ** -months);
+  if (r === 0) return balance / months;
+  // Preserve the small difference from one when interest is near zero.
+  const denominator = -Math.expm1(-months * Math.log1p(r));
+  return balance * (r / denominator);
 }
 
 /** What is borrowed, what it has grown to by the first payment, and the lender's monthly payment. */
@@ -136,6 +139,7 @@ export function followLoan(input, workYears, loan = buildLoan(input)) {
       const monthsLeft = loan.termMonths - k + 1;
       if (!input.keepPayment) payment = levelPayment(balance, input.rate, monthsLeft);
       const have = monthlyBudget(input, 'home', month);
+      const perUnitOfFirstYearPay = monthlyBudget({ ...input, homePay: 1 }, 'home', month);
       path.home = {
         month,
         balance,
@@ -144,7 +148,7 @@ export function followLoan(input, workYears, loan = buildLoan(input)) {
         have,
         gap: Math.max(0, payment - have),
         // First year home pay that would cover this payment at the chosen share.
-        payNeeded: have > 0 ? (payment / have) * input.homePay : null,
+        payNeeded: perUnitOfFirstYearPay > 0 ? payment / perUnitOfFirstYearPay : null,
       };
     }
 
@@ -200,11 +204,16 @@ export function compare(input) {
  */
 export function homeCarries(input, loan = buildLoan(input)) {
   if (loan.payment <= 0) return null;
-  let lowest = Infinity;
+  const discount = 1 / (1 + input.rate / 12);
+  let budgetValue = 0;
+  let covered = Infinity;
   for (let k = 1; k <= loan.termMonths; k++) {
-    lowest = Math.min(lowest, monthlyBudget(input, 'home', loan.waitMonths + k));
+    const budget = monthlyBudget(input, 'home', loan.waitMonths + k);
+    budgetValue += budget * discount ** k;
+    // This month fits if the budget covers the level payment or if payments
+    // through this month can retire the entire loan.
+    covered = Math.min(covered, Math.max(budget / loan.payment, budgetValue / loan.owed));
   }
-  const covered = lowest / loan.payment;
   const part = followLoan(input, 0, loan).clears ? Math.max(1, covered) : covered;
   return { part, amount: loan.borrowed * part, usd: loan.borrowedUsd * part };
 }

@@ -6,6 +6,8 @@ Many students borrow from a bank at home to pay for a master's degree in the US.
 
 Stay or Return puts both outcomes side by side. It also answers the question in between: **how many years of US work would it take before home pay can cover the rest?**
 
+![The page: the same loan if the student works in the US and if they go home](docs/page.png)
+
 ## The example student
 
 A made up student takes a two year Electrical Engineering master's at Arizona State, with a home loan at 11.5 percent.
@@ -88,3 +90,5 @@ Garv chose the idea from a researched list and decides what is built and sent. C
 Stay or Return shows sums. It is not financial, legal or immigration advice. It does not tell anyone what to choose.
 
 Made by Garv Bansal for Cosmo Hacks 2026, College/University division.
+
+Code is shared under the [MIT licence](LICENSE).

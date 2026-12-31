@@ -1,0 +1,234 @@
+{
+  "seed": 190127,
+  "loans": 2400,
+  "checks": {
+    "borrowed": 2400,
+    "interest": 2400,
+    "first_due": 2400,
+    "first_home_budget": 2400,
+    "first_home_gap": 2400,
+    "first_us_budget": 2400,
+    "first_us_gap": 2400,
+    "stay_total": 632,
+    "landing_balance": 679,
+    "landing_due": 679
+  },
+  "differences": [
+    {
+      "case": 1,
+      "field": "first_due",
+      "python": "2698.98933334051393655556100486091821129286",
+      "javascript": "2701.1483013103602"
+    },
+    {
+      "case": 1,
+      "field": "first_home_gap",
+      "python": "2546.61850000718060322222767152758487795953",
+      "javascript": "2548.777467977027"
+    },
+    {
+      "case": 1,
+      "field": "first_us_gap",
+      "python": "2618.82825285639463273977399029841126756096",
+      "javascript": "2620.987220826241"
+    },
+    {
+      "case": 201,
+      "field": "first_due",
+      "python": "11664.6882047754297829940608806921592441979",
+      "javascript": null
+    },
+    {
+      "case": 201,
+      "field": "first_home_gap",
+      "python": "0",
+      "javascript": "425369.29228652583"
+    },
+    {
+      "case": 201,
+      "field": "first_us_gap",
+      "python": "0",
+      "javascript": "505066.03719707456"
+    },
+    {
+      "case": 401,
+      "field": "first_due",
+      "python": "107646.600844415465900692622095302958186034",
+      "javascript": "107732.70921070353"
+    },
+    {
+      "case": 401,
+      "field": "first_home_gap",
+      "python": "71268.336844415465900692622095302958186034",
+      "javascript": "71354.44521070353"
+    },
+    {
+      "case": 601,
+      "field": "first_due",
+      "python": "2211349.58558694555342021459295962572221910",
+      "javascript": null
+    },
+    {
+      "case": 601,
+      "field": "first_home_gap",
+      "python": "2211294.67713702888675354792629295905555243",
+      "javascript": "79608530.17268011"
+    },
+    {
+      "case": 601,
+      "field": "first_us_gap",
+      "python": "82415.35820249432767226691625767783827762",
+      "javascript": "77479650.85374558"
+    },
+    {
+      "case": 601,
+      "field": "landing_due",
+      "python": "2211349.58558694555342021459295962572221910",
+      "javascript": null
+    },
+    {
+      "case": 801,
+      "field": "first_due",
+      "python": "1667.84493118491000974367128140490279879052",
+      "javascript": "1669.179069004601"
+    },
+    {
+      "case": 1001,
+      "field": "first_due",
+      "python": "1883.69291250000123692715890625030177629909",
+      "javascript": null
+    },
+    {
+      "case": 1001,
+      "field": "first_home_gap",
+      "python": "0",
+      "javascript": "215237.54950000002"
+    },
+    {
+      "case": 1001,
+      "field": "first_us_gap",
+      "python": "0",
+      "javascript": "206765.91971875838"
+    },
+    {
+      "case": 1201,
+      "field": "first_due",
+      "python": "811128.916791977471764357377085299119941337",
+      "javascript": "811777.7527579761"
+    },
+    {
+      "case": 1201,
+      "field": "first_home_gap",
+      "python": "811070.158458644138431024043751965786608004",
+      "javascript": "811718.9944246428"
+    },
+    {
+      "case": 1201,
+      "field": "first_us_gap",
+      "python": "151887.304607590458095093124178235162910620",
+      "javascript": "152536.14057358901"
+    },
+    {
+      "case": 1401,
+      "field": "first_due",
+      "python": "127229.259472500095470231045218758987651161",
+      "javascript": null
+    },
+    {
+      "case": 1401,
+      "field": "first_home_gap",
+      "python": "0",
+      "javascript": "2740822.4314232017"
+    },
+    {
+      "case": 1401,
+      "field": "first_us_gap",
+      "python": "112571.368862504153996904022543550647919332",
+      "javascript": "3038844.3367300057"
+    },
+    {
+      "case": 1601,
+      "field": "first_due",
+      "python": "103638.920000237505858333475776872106509730",
+      "javascript": "103721.82255417349"
+    },
+    {
+      "case": 1601,
+      "field": "first_home_gap",
+      "python": "64073.7533335708391916668091102054398430633",
+      "javascript": "64156.65588750682"
+    },
+    {
+      "case": 1801,
+      "field": "first_due",
+      "python": "1959.02012945740212253241762524146162551324",
+      "javascript": null
+    },
+    {
+      "case": 1801,
+      "field": "first_home_gap",
+      "python": "115.31346279073545586575095857479495884657",
+      "javascript": "703403.539937997"
+    },
+    {
+      "case": 1801,
+      "field": "first_us_gap",
+      "python": "0",
+      "javascript": "700112.3016440024"
+    },
+    {
+      "case": 1801,
+      "field": "landing_balance",
+      "python": "627912.401820078042722256237390092323232516",
+      "javascript": "0"
+    },
+    {
+      "case": 1801,
+      "field": "landing_due",
+      "python": "1863.24154842753390810748407715256726526353",
+      "javascript": "0"
+    },
+    {
+      "case": 2001,
+      "field": "first_due",
+      "python": "302007.981257796697839339945113773556353846",
+      "javascript": "302249.5626340961"
+    },
+    {
+      "case": 2001,
+      "field": "first_home_gap",
+      "python": "13335.781307796697839339945113773556353846",
+      "javascript": "13577.362684096035"
+    },
+    {
+      "case": 2001,
+      "field": "first_us_gap",
+      "python": "285322.512268009729395545736445988738741504",
+      "javascript": "285564.0936443091"
+    },
+    {
+      "case": 2001,
+      "field": "landing_due",
+      "python": "302007.981257796697839339945113773556353846",
+      "javascript": "302249.5626340961"
+    },
+    {
+      "case": 2201,
+      "field": "first_due",
+      "python": "280210.734281510540614012229851635026333601",
+      "javascript": null
+    },
+    {
+      "case": 2201,
+      "field": "first_home_gap",
+      "python": "272953.774542177207280678896518301693000268",
+      "javascript": "3355271.851638793"
+    },
+    {
+      "case": 2201,
+      "field": "first_us_gap",
+      "python": "116912.528602497764214718264984499790904366",
+      "javascript": "3199230.6056991136"
+    }
+  ]
+}
