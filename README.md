@@ -1,5 +1,7 @@
 # Stay or Return
 
+**[Open the page](https://black1plague2.github.io/stay-or-return/)**. It works in your browser with no sign in.
+
 **See one student loan two ways before you sign it: if you get a job in the US, and if you go home.**
 
 Many students borrow from a bank at home to pay for a master's degree in the US. Some tools look at repaying from home pay. Stay or Return uses the cost and pay figures for the college and subject a student picks.
